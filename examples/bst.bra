@@ -1,0 +1,26 @@
+component BinarySearchTree {
+  expose module BinarySearchTree {
+    // Types - (NOTE: Types do not need their own submodule)
+    @recursive
+    expose enum Tree<a> {
+      Leaf(a),
+      Node(Option<Box<Tree<a>>>, a, Option<Box<Tree<a>>>)
+    }
+    // Functions
+    // NOTE: We no longer really need an isEmpty to have an empty tree the caller would use an Option<Tree<a>> and check for none
+    @recursive
+    expose let contains = func (tree, target) => {
+      match (tree) {
+        // Valid case of a match
+        Node(_, value, _) | Leaf(value) where value == target => true,
+        // Recursive case
+        Node(_, value, Some(right)) where value < target =>
+          contains(unbox(right), target),
+        Node(Some(left), value, _) where value > target =>
+          contains(unbox(left), target),
+         // Invalid match
+        Leaf(_) | Node(_, _, _) => false,
+      }
+    }
+  }
+}

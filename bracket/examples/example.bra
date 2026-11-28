@@ -1,0 +1,21 @@
+module Main {
+  // Give your types stronger guarantees.
+  type Day = Int where 1 <= day <= 31;
+
+  record Month {
+    day: Day,
+    // Put constraints directly where they belong.
+    month: Int where 1 <= month <= 12
+  };
+
+  let isValidDate = func (day, month) => {
+    // Refine function inputs without introducing new types.
+    @where(1 <= day <= 31);
+    @where(1 <= month <= 12);
+
+    // Turn assumptions into guarantees.
+    assert month == 2 || day <= 30;
+
+    return true;
+  };
+}

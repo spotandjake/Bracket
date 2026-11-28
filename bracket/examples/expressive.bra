@@ -1,0 +1,20 @@
+module Main {
+  from "hashmap" include HashMap as Map
+
+  // Full type inference
+  let printMovieRating = func (movie) => {
+    let catalog = Map.fromList([
+      ("The Imitation Game", 8.0),
+      ("The Social Network", 7.8),
+      ("Hidden Figures", 7.8)
+    ])
+
+    // All cases must be handled
+    match (Map.get(movie, catalog)) => {
+      Some(rating) => print(rating),
+      None => print("Rating unavailable") // No unexpected null
+    }
+  }
+
+  printMovieRating("Oppenheimer") // Rating unavailable
+}

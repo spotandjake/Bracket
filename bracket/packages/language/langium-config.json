@@ -1,0 +1,16 @@
+{
+    "projectName": "Bracket",
+    "languages": [
+        {
+            "id": "bracket",
+            "grammar": "src/bracket.langium",
+            "fileExtensions": [
+                ".bra"
+            ],
+            "textMate": {
+                "out": "syntaxes/bracket.tmLanguage.json"
+            }
+        }
+    ],
+    "out": "src/generated"
+}

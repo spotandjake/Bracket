@@ -1,0 +1,47 @@
+component BinarySearchTree {
+  expose module BinarySearchTree {
+    // Types - (NOTE: Types do not need their own submodule)
+    @recursive
+    expose enum Tree<a> {
+      Leaf(a),
+      Node(Option<Box<Tree<a>>>, a, Option<Box<Tree<a>>>)
+    }
+    // Functions
+    // NOTE: We no longer really need an isEmpty to have an empty tree the caller would use an Option<Tree<a>> and check for none
+    @recursive
+    expose let contains = func (tree, target) => {
+      match (tree) {
+        // Valid case of a match
+        Node(_, value, _) | Leaf(value) where value == target => true,
+        // Recursive case
+        Node(_, value, Some(right)) where value < target =>
+          contains(unbox(right), target),
+        Node(Some(left), value, _) where value > target =>
+          contains(unbox(left), target),
+         // Invalid match
+        Leaf(_) | Node(_, _, _) => false,
+      }
+    }
+
+    // NOTE: This function isn't tail recursive and can stack overflow
+    @recursive
+    expose let add = (tree, data) => {
+      match (tree) {
+        // Handle the node cases
+        Node(Some(left), value, right) when value < data =>
+          Node(Some(box(add(unbox(left), data))), value, right), // left subtree is smaller, so we go left
+        Node(None, value, right) when value < data =>
+          Node(Some(box(Leaf(data))), value, right), // left subtree is empty, so we insert left
+        Node(left, value, Some(right)) when value >= data =>
+          Node(left, value, Some(box(add(unbox(right), data)))), // right subtree is larger, so we go right
+        Node(left, value, None) when value >= data =>
+          Node(left, value, Some(box(Leaf(data)))), // right subtree is empty, so we insert right
+        Node(left, value, right) => Node(left, value, right), // The data is already in the right position
+        // Handle the leaf cases
+        Leaf(value) when value < data => Node(Some(box(Leaf(data))), value, None),
+        Leaf(value) when value > data => Node(None, value, Some(box(Leaf(data)))),
+        Leaf(value) => Leaf(value), // The data is already in the right position
+      }
+    }
+  }
+}

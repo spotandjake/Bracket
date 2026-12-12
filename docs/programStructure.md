@@ -14,18 +14,22 @@ The highest level construct in our program is a Component, every program has a C
 
 In most Bracket programs you are only going to have one program, liked named `Program` or with the name of your library, if you don't write one down the compiler will automatically wrap your entry module in a component for distribution. Components aim at providing a re-usable and cross language definition of a package that can be composed with other components to create an application.
 
-<Explain how components are used for making software composable>
-<Explain how components can contain other components>
-<Not perfect but I do think this is a good start, hard because we don't want to cut into pauls component section either>
+What Bracket's component system does is make designing software by composition smooth and simple. Ideally, you can build an application just by identifying what functionality you need and finding components which implement that behaviour. Since components sit at the highest level of code organization in Bracket, above modules and functions, they let us structure our software as a set of independent blocks that are responsible for a segment of the application's functionality.
+
+The implementation of a component, where it comes from, and even the language it was written in should be largely irrelevant to the program consuming it. Components provide a boundary between independently developed pieces of software, allowing them to be composed into a single application without requiring them to share a language, compiler, or implementation. For example, want a solution for interacting with eCommerce; simply link the one component defining that system and you have everything you need, regardless of which ecosystem it was written for (C, Python, JS, etc.).
+
+Again, if you're interested in exactly how and why components are like this, you can read the [Component Section](<TODO>) for more information.
 
 ## Modules
 
 Modules are the second level, and you'll need to get pretty familar with these, modules are extremely similar to static namespaces, but with more explicit signatures than you may be used to.
 
-A module provides a signature when you `expose` values.
+A module provides a signature when you `expose` values. By default, 
 
 <Explain how modules are used for libraries, and code organization>
 <Explain modules containing other modules>
+
+What goes into a module is Bracket code.
 <Explain what goes in a module>
 <Maybe we discuss `expose` and `abstract`> 
 

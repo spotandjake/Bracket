@@ -40,7 +40,7 @@ All functions in Bracket are known at compile time. This means the compiler know
 
 Because of this, code can be placed in a separate region from program data, preventing data from being treated as executable code. Bracket also doesn't provide mechanisms for dynamically generating and executing arbitrary code.
 
-This helps eliminate an entire class of vulnerabilities associated with executing data as code.
+This helps eliminate an entire class of security vulnerabilities associated with executing data as code.
 
 ### Security Boundaries
 

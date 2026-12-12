@@ -1,0 +1,7 @@
+title: Bracket
+description: Documentation for the Bracket programming language
+url: https://spotandjake.github.io
+baseurl: /Bracket
+markdown: kramdown
+exclude:
+  - extra/

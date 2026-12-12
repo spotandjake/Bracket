@@ -2,6 +2,7 @@
 layout: default
 title: Type System
 permalink: /type-system/
+draft: false
 ---
 
 

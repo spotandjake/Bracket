@@ -14,7 +14,7 @@ At first glance, you may notice a few things are missing, for instance, `names`,
 
 ## Naming Functions
 
-This section is may be somewhat misleading, as functions in Bracket don't actually have names. Instead, functions are just pieces of data, and they're bound to identifiers just like any other value. If we want a function we can refer to as `add`, we simply bind it to a variable of that name:
+This section may be somewhat misleading, as functions in Bracket don't actually have names. Instead, functions are just pieces of data, and they're bound to identifiers just like any other value. If we want a function we can refer to as `add`, we simply bind it to a variable of that name:
 
 ```bra
 let add = func (x, y) => x + y;
@@ -85,7 +85,7 @@ In Bracket, functions aren't recursive by default. This is an intentional design
 For example, imagine you're writing a function called `toString` that uses the standard `toString` provided by Bracket:
 
 ```bra
-let toString = func (v) => "Key" ++ toString(v)
+let toString = func (v) => "Key: " ++ toString(v)
 ```
 
 If recursion were implicit, this function would end up calling itself indefinitely rather than the standard library implementation, eventually causing a stack overflow.
@@ -94,7 +94,7 @@ By requiring recursion to be explicit, the previous example works as expected. I
 
 ```bra
 @recursive
-let toString = func (v) => "Key" ++ toString(v)
+let toString = func (v) => "Key: " ++ toString(v)
 ```
 
 The `@recursive` attribute applies to the entire binding expression, which also allows mutually recursive functions to be defined using the standard `and` syntax for `let` bindings. For example:

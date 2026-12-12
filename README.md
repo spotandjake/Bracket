@@ -1,5 +1,7 @@
 # Bracket
 
+Documentation: https://spotandjake.github.io/Bracket/
+
 **The simple language that just works.**
 
 Bracket is a multi-paradigm, high-level compiled programming language designed to make expressive, safe programming approachable without sacrificing power.

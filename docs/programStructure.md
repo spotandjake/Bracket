@@ -1,22 +1,48 @@
-## Program Structure
+# Program Structure
 
-When writing a program in Bracket, your code can be organized under the following hierarchy, the details of which are given below.
+When writing code in any programming language the first problem you'll encounter is how do you structure that code? Bracket tries to solve this problem from the start by keeping things simple with a small number of utilities.
 
-- Files
-- Components
-- Modules
-- Includes // would it be fitting if this went here?
-- Expressions
+## Sources
 
-At the highest level of Bracket's program structure are files (`.bra` being the format). An important concept with Bracket is that **files are not code**; files have no hidden meaning and are simply using files as a container to hold *components* and *modules* that can be sourced from that file. In essence, when you use a statement like `from "source" include ID` within Bracket, you're telling the compiler to go to the source, which is often a file, and including the parsed code obtained from the identifier as part of the compilation.
-// where should the `from "source" include ID` statement be included in our documentation & how much detail?
-// before structure? in structure? after instruction?
+Unlike most languages, Bracket doesn't actually give files any semantic role, instead we define abstract sources? So what is a source and how is this different? In short a source is a container, that can hold a textual representation of your code, it could be a file, a URL, or even a database connection as long as the compiler is provided with the needed tools to understand it.
 
-Below files, and at the highest level of code, is the `component` keyword. A `component` is a named block that defines some amount of Bracket code.
-- `component` blocks define border between code from some other lanuage (more Bracket, Rust, C#, WebAssembly, et cetera)
+So, does Bracket have files then? Yes, you have to put your code somewhere; but the main difference is that while most compilers compile files, we compile program constructs which come from files. This separation is really important for correctness, and the semantic differences have a meaningful impact on how you should read and interpret a program. Bracket will never arbitrarily access random files on your disk unless you specifically tell it the location of a source and to look there.
 
-- `module` blocks act similar to namespaces in a language like C#, defining a name that references some collection of code that can be imported within other files
+## Components
 
-- Everything in the language is an expression -- including code-blocks denoted with `{` and `}`, as they are just an expression that runs all of the expressions from top to bottom
-- End of expressions is determined primarily by whitespace/newline characters, with `;` serving as a way to write two different expressions on the same line
-// spend some time to chuck a BNF definition on this stuff
+The highest level construct in our program is a Component, every program has a Component at it's heart if you want to know more about the specific of what Components are and how they work please read the [Component Section](<TODO>), the main goal of this section is to establish where components fit into our language structure.
+
+In most Bracket programs you are only going to have one program, liked named `Program` or with the name of your library, if you don't write one down the compiler will automatically wrap your entry module in a component for distribution. Components aim at providing a re-usable and cross language definition of a package that can be composed with other components to create an application.
+
+<Explain how components are used for making software composable>
+<Explain how components can contain other components>
+<Not perfect but I do think this is a good start, hard because we don't want to cut into pauls component section either>
+
+## Modules
+
+Modules are the second level, and you'll need to get pretty familar with these, modules are extremely similar to static namespaces, but with more explicit signatures than you may be used to.
+
+A module provides a signature when you `expose` values.
+
+<Explain how modules are used for libraries, and code organization>
+<Explain modules containing other modules>
+<Explain what goes in a module>
+<Maybe we discuss `expose` and `abstract`> 
+
+### Top Level Statements
+
+<Explain some of the top level statements>
+
+<enter into why there are so few> 
+
+### Expressions
+
+<Finish why there are so few statements and how most things can just be an expression>
+<Enter into expressions and how they are the start of dynamic code and the body of a module>
+<Give enough info so people understand expressions but then link to an expressions page for their description>
+
+## Linking
+
+<Explain how linking takes from a source>
+<Linking pulls a module from the source and then we refer to the module by its name from there on out not via the file or location>
+<Explain how the program can be broken into two sets of a tree's a bunch of module bodies and then a tree of component and modules>

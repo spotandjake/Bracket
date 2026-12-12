@@ -22,20 +22,36 @@ Again, if you're interested in exactly how and why components are like this, you
 
 ## Modules
 
-Modules are the second level, and you'll need to get pretty familar with these, modules are extremely similar to static namespaces, but with more explicit signatures than you may be used to.
+Modules are the second level, and you'll **need** to be familar with these. Bracket's modules are extremely similar to static namespaces, but with more explicit signatures than you may be used to.
 
-A module provides a signature when you `expose` values. By default, 
+A module provides a signature when you `expose` values. By default, everything defined within a modules is private and accessible only by the module itself and anything defined within it. If you want to be able to access one of a module's elements from outside of it, you'd need to expose it by putting the `expose` keyword at the start of the expression you want to make public. A lot of Bracket's features are designed to be opt-in to minimize the chance that you accidentally write code with unintended permissions or behaviours.
 
-<Explain how modules are used for libraries, and code organization>
-<Explain modules containing other modules>
+Modules are a collection of expressions and literals, with the option to define submodules as well. The exact contents can simply be a list of expressions that we run in-order, or can be as complex as a library for implementing a collection of different data structures.
 
-What goes into a module is Bracket code.
-<Explain what goes in a module>
-<Maybe we discuss `expose` and `abstract`> 
+Like components, modules also give us a nice way to compose different sections of code, but with the ability to directly understand that code. When we `expose` something from a module, we're giving access to that expression or submodule to everything above that module within the component. 
+
+An important note with `expose` is that exposes everything about the associated expression, which might not always be what you want. For example, let's say you're writing code which needs to work a type you've defined in another module called `User`:
+
+```bra
+expose record User {
+  name: String
+}
+```
+
+While you know now what this type is within your context and can write the code you need, the module you're pulling this from never wanted to show the exact definition of `User` and its properties. Bracket lets you solve this problem with the `abstract` keyword, which can be used like so in our example:
+
+```
+abstract record User {
+  name: String
+}
+```
+
+This still lets the module sourcing `User` give access to the type, while hiding the properties which define it.
 
 ### Top Level Statements
 
 <Explain some of the top level statements>
+`from "source" include "module_name"`
 
 <enter into why there are so few> 
 

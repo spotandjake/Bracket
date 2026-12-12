@@ -29,11 +29,21 @@ Again, if you're interested in exactly how and why components are like this, you
 
 Modules are the second level, and you'll **need** to be familar with these. Bracket's modules are extremely similar to static namespaces, but with more explicit signatures than you may be used to.
 
-A module provides a signature when you `expose` values. By default, everything defined within a modules is private and accessible only by the module itself and anything defined within it. If you want to be able to access one of a module's elements from outside of it, you'd need to expose it by putting the `expose` keyword at the start of the expression you want to make public. A lot of Bracket's features are designed to be opt-in to minimize the chance that you accidentally write code with unintended permissions or behaviours.
+Modules are a collection of expressions and literals. The exact contents can simply be a list of expressions that we run in-order, or can be as complex as a library for implementing a collection of different data structures. They're a way to name different certain blocks of code within the language, organize code into small, portable units, and as a way to abstract and privatize information.
 
-Modules are a collection of expressions and literals, with the option to define submodules as well. The exact contents can simply be a list of expressions that we run in-order, or can be as complex as a library for implementing a collection of different data structures.
+Every component must have at least one module defined within it.
 
-Like components, modules also give us a nice way to compose different sections of code, but with the ability to directly understand that code. When we `expose` something from a module, we're giving access to that expression or submodule to everything above that module within the component. 
+Declaring a module is as follows:
+
+```
+module ModuleName {
+  // contents of the module
+}
+```
+
+A module provides a signature when you `expose` values. By default, everything defined within a modules is private and accessible only by the module itself and anything defined within it. If you want to be able to access one of a module's elements from outside of it, you'd need to expose it by putting the `expose` keyword at the start of the expression you want to make public. A lot of Bracket's features are designed to be opt-in to minimize the chance that you accidentally write code with unintended permissions or behaviours. `expose` can, in a way, be thought of as Bracket's version of the `public` access modifier from a language like C#, except that it only works on a per-statement level (exposing a module does not expose everything defined within that module implicitly).
+
+Like components, modules also give us a nice way to compose different sections of code, but with the ability to directly understand that code. When we `expose` something from a module, we're giving access to that expression or submodule to everything above that module within the component. We can also nest modules together (define a module within a module) to create submodules, allowing for more separation and organization if so desired.
 
 An important note with `expose` is that exposes everything about the associated expression, which might not always be what you want. For example, let's say you're writing code which needs to work a type you've defined in another module called `User`:
 
@@ -55,19 +65,26 @@ This still lets the module sourcing `User` give access to the type, while hiding
 
 ### Top Level Statements
 
+// can't really remember myself what these are in our language
 <Explain some of the top level statements>
-`from "source" include "module_name"`
 
 <enter into why there are so few> 
 
 ### Expressions
 
+In Bracket, nearly every line of code you read or write _is_ an expression.
+
 <Finish why there are so few statements and how most things can just be an expression>
 <Enter into expressions and how they are the start of dynamic code and the body of a module>
 <Give enough info so people understand expressions but then link to an expressions page for their description>
 
+There is a lot of important stuff around expressions in Bracket, which you can read about in the [Expressions Section](<TODO>).
+
 ## Linking
 
+`from "source" include "module_name"`
+
+We link the specified code from the source by interfacing with whatever method is needed based on the source (file reading, database query, JSON parsing), add that module's contents to a tree of modules bodies we create during compilation, and end by adding the module's name to another tree that handles the scoping of our components and modules. // `as` keyword //
 <Explain how linking takes from a source>
 <Linking pulls a module from the source and then we refer to the module by its name from there on out not via the file or location>
 <Explain how the program can be broken into two sets of a tree's a bunch of module bodies and then a tree of component and modules>

@@ -3,5 +3,6 @@ description: Documentation for the Bracket programming language
 url: https://spotandjake.github.io
 baseurl: /Bracket
 markdown: kramdown
+highlighter: none
 exclude:
   - extra/

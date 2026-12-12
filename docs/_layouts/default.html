@@ -15,7 +15,7 @@
       <nav aria-label="Documentation">
         <p class="nav-label">Pages</p>
         <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Overview</a>
-        {% assign documentation_pages = site.pages | where_exp: "item", "item.name contains '.md' and item.url != '/'" | sort: "title" %}
+        {% assign documentation_pages = site.pages | where_exp: "item", "item.name contains '.md'" | where_exp: "item", "item.url != '/'" | sort: "title" %}
         {% for doc_page in documentation_pages %}
         <a href="{{ doc_page.url | relative_url }}"{% if page.url == doc_page.url %} aria-current="page"{% endif %}>{{ doc_page.title | default: doc_page.name | remove: '.md' | replace: '-', ' ' | capitalize | escape }}</a>
         {% endfor %}

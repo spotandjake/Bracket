@@ -16,7 +16,7 @@ A function in Bracket can be defined like so:
 func (x, y) => x + y;
 ```
 
-At first glance, you may notice a few things are missing, for instance, `names`, `types`, `braces`, and a `return` statement. We'll cover all of those shortly.
+At first glance, you may notice a few things are missing (for instance: names, types, braces, and a `return` statement). We'll cover all of those shortly.
 
 ## Naming Functions
 

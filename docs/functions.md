@@ -1,3 +1,9 @@
+---
+layout: default
+title: Functions
+permalink: /functions/
+---
+
 # Functions
 
 Beyond Bracket's main program structure, functions are the core utility provided for organizing expressions and making them reusable. In fact, they're really the only utility provided. While Bracket isn't a purely functional language, it's heavily modelled after functional languages and their programming practices. As such, function composition, application, and recursion are some of the primary programming patterns you'll encounter throughout the language.

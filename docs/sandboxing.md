@@ -10,7 +10,7 @@ Bracket takes a fairly unique approach to sandboxing. To explain what I mean by 
 
 If you're working in C or assembly, there's very little built-in sandboxing. These languages give developers fairly direct access to memory and system-level functionality, leaving most of the responsibility for isolation to external tools and the runtime environment. In JavaScript, on the other hand, sandboxing is largely established through the environment and the permissions it provides.
 
-Bracket takes a different approach, heavily inspired by WebAssembly. There are three major aspects of the language's design that make it particularly well suited for sandboxing.
+Bracket takes a different approach heavily inspired by WebAssembly. There are three major aspects of the language's design that make it particularly well suited for sandboxing.
 
 ### Capability-Based Access
 

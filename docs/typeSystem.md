@@ -1,3 +1,10 @@
+---
+layout: default
+title: Type System
+permalink: /type-system/
+---
+
+
 # Type System
 
 The type system in Bracket is probably the most complicated part of the entire language, and as such, this documentation is going to be rather long. I've tried to break it into discrete sections to make it easier to understand, but before we get into the details, I want to explain why the type system is so important and why we've taken the approach we have.

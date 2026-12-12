@@ -8,8 +8,9 @@ permalink: /
 
 <h2 class="section-heading">Explore the docs</h2>
 
+{% assign documentation_pages = site.pages | where_exp: "item", "item.name contains '.md' and item.url != '/'" | sort: "title" %}
 <ul class="topic-index">
-	<li><a class="topic-link" href="{{ '/program-structure/' | relative_url }}"><span class="topic-number">01</span><span class="topic-name">Program Structure</span><span class="topic-status">Draft</span></a></li>
-	<li><a class="topic-link" href="{{ '/types/' | relative_url }}"><span class="topic-number">02</span><span class="topic-name">Types</span><span class="topic-status">Draft</span></a></li>
-	<li><a class="topic-link" href="{{ '/sandboxing/' | relative_url }}"><span class="topic-number">03</span><span class="topic-name">Sandboxing</span><span class="topic-status">Draft</span></a></li>
+{% for doc_page in documentation_pages %}
+	<li><a class="topic-link" href="{{ doc_page.url | relative_url }}"><span class="topic-number">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span class="topic-name">{{ doc_page.title | default: doc_page.name | remove: '.md' | replace: '-', ' ' | capitalize | escape }}</span>{% unless doc_page.draft == false %}<span class="topic-status">Draft</span>{% endunless %}</a></li>
+{% endfor %}
 </ul>

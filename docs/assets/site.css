@@ -16,6 +16,9 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
   color: var(--ink);
   background: linear-gradient(180deg, #17243b 0, var(--paper) 28rem);
@@ -26,7 +29,8 @@ a {
   color: var(--green-dark);
 }
 
-.site-header {
+header {
+  flex-shrink: 0;
   min-height: 76px;
   display: flex;
   align-items: center;
@@ -50,7 +54,8 @@ a {
   font-weight: 500;
 }
 
-.site-shell {
+.page-layout {
+  flex: 1;
   display: grid;
   grid-template-columns: 210px minmax(0, 760px);
   gap: clamp(40px, 6vw, 88px);
@@ -59,7 +64,7 @@ a {
   padding: 64px 32px 88px;
 }
 
-.site-nav {
+nav {
   align-self: start;
   position: sticky;
   top: 28px;
@@ -79,7 +84,7 @@ a {
   text-transform: uppercase;
 }
 
-.site-nav a {
+nav a {
   padding: 8px 12px;
   border-radius: 0 5px 5px 0;
   border-left: 2px solid transparent;
@@ -88,43 +93,42 @@ a {
   transition: background-color 140ms ease, color 140ms ease;
 }
 
-.site-nav a:hover,
-.site-nav a[aria-current="page"] {
+nav a:hover,
+nav a[aria-current="page"] {
   border-left-color: var(--green);
   color: var(--green-dark);
   background: var(--panel);
 }
 
-.page-content {
+main {
   min-width: 0;
-  min-height: 48vh;
 }
 
-.page-content h1,
-.page-content h2,
-.page-content h3 {
+main h1,
+main h2,
+main h3 {
   color: var(--ink);
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1.2;
 }
 
-.page-content h1 {
+main h1 {
   margin: 0 0 18px;
   font-size: 44px;
   text-wrap: balance;
 }
 
-.page-content h2 {
+main h2 {
   margin-top: 40px;
   font-size: 27px;
 }
 
-.page-content p,
-.page-content li {
+main p,
+main li {
   max-width: 70ch;
 }
 
-.page-content .intro {
+main .intro {
   max-width: 48ch;
   margin: 0 0 44px;
   color: var(--muted);
@@ -132,7 +136,7 @@ a {
   line-height: 1.6;
 }
 
-.page-content .section-heading {
+main .section-heading {
   margin: 0 0 14px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
@@ -186,7 +190,7 @@ a {
   text-transform: uppercase;
 }
 
-.page-content code {
+main code {
   padding: 2px 5px;
   border-radius: 4px;
   background: var(--panel);
@@ -194,7 +198,7 @@ a {
   font-size: 0.9em;
 }
 
-.page-content pre {
+main pre {
   overflow-x: auto;
   padding: 18px;
   border: 1px solid var(--line);
@@ -203,11 +207,12 @@ a {
   background: var(--panel);
 }
 
-.page-content pre code {
+main pre code {
   padding: 0;
 }
 
-.site-footer {
+footer {
+  flex-shrink: 0;
   padding: 22px clamp(20px, 6vw, 88px);
   border-top: 1px solid var(--line);
   background: var(--header);
@@ -221,17 +226,17 @@ a:focus-visible {
 }
 
 @media (max-width: 680px) {
-  .site-header {
+  header {
     min-height: 64px;
   }
 
-  .site-shell {
+  .page-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 30px;
     padding: 28px 20px 56px;
   }
 
-  .site-nav {
+  nav {
     position: static;
     display: flex;
     flex-wrap: wrap;
@@ -248,23 +253,23 @@ a:focus-visible {
     margin-bottom: 4px;
   }
 
-  .site-nav a {
+  nav a {
     padding: 6px 9px;
     border-left: 0;
     border-bottom: 2px solid transparent;
     border-radius: 4px 4px 0 0;
   }
 
-  .site-nav a:hover,
-  .site-nav a[aria-current="page"] {
+  nav a:hover,
+  nav a[aria-current="page"] {
     border-bottom-color: var(--green);
   }
 
-  .page-content h1 {
+  main h1 {
     font-size: 34px;
   }
 
-  .page-content .intro {
+  main .intro {
     font-size: 17px;
   }
 

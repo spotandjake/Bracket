@@ -8,18 +8,19 @@
     <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
   </head>
   <body>
-    <header class="site-header">
+    <header>
       <a class="wordmark" href="{{ '/' | relative_url }}">Bracket<span> / Docs</span></a>
     </header>
-    <div class="site-shell">
-      <nav class="site-nav" aria-label="Documentation">
+    <div class="page-layout">
+      <nav aria-label="Documentation">
         <p class="nav-label">Pages</p>
         <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Overview</a>
-        <a href="{{ '/program-structure/' | relative_url }}"{% if page.url == '/program-structure/' %} aria-current="page"{% endif %}>Program Structure</a>
-        <a href="{{ '/types/' | relative_url }}"{% if page.url == '/types/' %} aria-current="page"{% endif %}>Types</a>
-        <a href="{{ '/sandboxing/' | relative_url }}"{% if page.url == '/sandboxing/' %} aria-current="page"{% endif %}>Sandboxing</a>
+        {% assign documentation_pages = site.pages | where_exp: "item", "item.name contains '.md' and item.url != '/'" | sort: "title" %}
+        {% for doc_page in documentation_pages %}
+        <a href="{{ doc_page.url | relative_url }}"{% if page.url == doc_page.url %} aria-current="page"{% endif %}>{{ doc_page.title | default: doc_page.name | remove: '.md' | replace: '-', ' ' | capitalize | escape }}</a>
+        {% endfor %}
       </nav>
-      <main class="page-content">
+      <main>
         <p class="eyebrow">Bracket Language</p>
         {% unless content contains '<h1' %}
         <h1>{{ page.title | escape }}</h1>
@@ -27,6 +28,6 @@
         {{ content }}
       </main>
     </div>
-    <footer class="site-footer">Bracket documentation</footer>
+    <footer>Bracket documentation</footer>
   </body>
 </html>

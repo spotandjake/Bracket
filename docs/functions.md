@@ -2,6 +2,7 @@
 layout: default
 title: Functions
 permalink: /functions/
+draft: false
 ---
 
 # Functions

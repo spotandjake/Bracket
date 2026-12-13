@@ -45,29 +45,22 @@ A module provides a signature when you `expose` values. By default, everything d
 
 Like components, modules also give us a nice way to compose different sections of code, but with the ability to directly understand that code. When we `expose` something from a module, we're giving access to that expression or submodule to everything above that module within the component. We can also nest modules together (define a module within a module) to create submodules, allowing for more separation and organization if so desired.
 
-An important note with `expose` is that exposes everything about the associated expression, which might not always be what you want. For example, let's say you're writing code which needs to work a type you've defined in another module called `User`:
-
-```bra
-expose record User {
-  name: String
-}
-```
-
-While you know now what this type is within your context and can write the code you need, the module you're pulling this from never wanted to show the exact definition of `User` and its properties. Bracket lets you solve this problem with the `abstract` keyword, which can be used like so in our example:
-
-```
-abstract record User {
-  name: String
-}
-```
-
-This still lets the module sourcing `User` give access to the type, while hiding the properties which define it.
-
 ### Top Level Statements
 
 // can't really remember myself what these are in our language
 <Explain some of the top level statements>
 
+Bracket has the following top level statements:
+
+- module
+- from
+- expose
+- abstract
+- type
+- enum
+- record
+
+The reason that there are so top-level statements is that you don't really need that many. Plus, there doesn't need to be a lot of top level statements when you have the kind of expressions that Bracket has.
 <enter into why there are so few> 
 
 ### Expressions

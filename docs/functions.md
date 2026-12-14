@@ -59,20 +59,20 @@ This function will return `1`. If you want to return early from a function, you 
 
 ## Labels & Defaults
 
-Bracket also supports labelled parameters and default values. By default, all parameters in Bracket are positional, but they can also be referenced by name when calling a function. For example, using our previous `add` function, we could write `add(x=1, y=1)` or even mix positional and labelled arguments with `add(x=2, 2)`.
+Bracket also supports labelled parameters and default values. By default, all parameters in Bracket are positional, but they can also be referenced by name when calling a function. For example, using our previous `add` function, we could write `add(x=1, y=1)` or even mix positional and labelled arguments with `add(y=2, 2)` in which case the second parameter now refers to the first remaining positional argument `x`.
 
 Once an argument is provided with a label, it gets bound to the corresponding parameter, and the remaining parameters are supplied in a first-come, first-served order.
 
 To explicitly make a parameter labelled in Bracket, you must give it a default value. For example:
 
 ```bra
-let contains = (eq=(a, b) => a == b, v, set) => ...
+let contains = func (eq=func (a, b) => a == b, v, set) => ...
 ```
 
 Here, `eq` has a default implementation that checks for standard equality, but callers can override it by providing their own implementation:
 
 ```bra
-contains(eq=(a, b) => a - b == 0, v, set)
+contains(eq=func (a, b) => a - b == 0, v, set)
 ```
 
 This lets you provide sensible default behavior while still allowing callers to customize how a function operates.
@@ -132,7 +132,7 @@ I'm probably going to lose some people here, as partial application is something
 
 Bracket uses the `partial` keyword to express this. Here's an example:
 
-```bra id="4ynsmm"
+```bra
 let square = partial Number.pow(_, 2)
 ```
 
@@ -140,13 +140,13 @@ Here, `square` is a new function with the signature `(Number) => Number`. The `_
 
 While the use cases might not be immediately obvious, partial application is extremely useful when building larger abstractions or working with functions that take many arguments. For example, we can define a function to print an entire list with a single expression:
 
-```bra id="z6m9y9"
+```bra
 let printList = partial List.forEach(func (e) => print(e), _);
 ```
 
 Or, if we want to define a function that applies a given operation to a specific list:
 
-```bra id="1d1x4n"
+```bra
 let iterList = partial List.forEach(_, lst);
 ```
 

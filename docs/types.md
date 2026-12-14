@@ -41,7 +41,7 @@ module Set {
     End,
     Link(a, Box<Chain<a>>)
   }
-  record Set {
+  abstract record Set {
     items: Chain<Int>
   }
 

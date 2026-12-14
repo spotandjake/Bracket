@@ -117,7 +117,9 @@ The names, the types, and the observable behavior of `insert` and `contains` are
 
 ### Interfaces without traits
 
-Bracket has no classes and no traits. A monomorphic `Set` of integers needs nothing beyond the above. A *polymorphic* set needs to know how to compare elements, and with no trait system there is no place to declare that requirement except in the signature itself. Bracket's answer is that the requirement travels as an ordinary parameter: a generic set takes the comparison it needs. The definition site is more verbose and the use site is less magical, but the cost is real in the sense that such a `Set` is harder to compose compose than one written against a trait. But, the upside is that every requirement a function has is directly visible in its type.
+Bracket has no high level primitives for [ad-hoc polymorphism](https://en.wikipedia.org/wiki/Ad_hoc_polymorphism). In plain english, Bracket provides no classes, traits or any other higher level form of abstraction that you may be used to. However, this is a key part of its language design, since the goal of Bracket is to be simple. Instead, we provide facilities to make functions as composable as possible, allowing functions to fill the gap.
+
+Imagine a simple generic `Set`: in most cases it's fine if you have a simple `Set<Number>` or `Set<UserData>`. However, you may eventually want to override how equality is handled. In another language you may make a subclass `class UserDataSet extends Set` and override the equality operator. In Bracket, you pass the equality function as a function: `contains: (eq=(a, a) => Bool, value: a, set: Set<a>) => Bool`, and you might call it like `contains(eq=(a, b) => a - b == 0, 1, set)`. 
 
 ## Algebraic Data Types
 

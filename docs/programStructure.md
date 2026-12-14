@@ -11,7 +11,7 @@ When writing code in any programming language the first problem you'll encounter
 
 In most languages you start by organizing your code into files, Bracket takes a different approach, and the compiler doesn't actually know about files. Instead we have abstract sources, so what is a source and how is it different? A short description is that a source is like a container, that contains a textual representation of your code, it could be a file, a URL, or even a database connection as long as the compiler is provided with the needed tools to understand it.
 
-So, does Bracket have files then? Yes, you have to put your code somewhere; but the main difference is that while most compilers compile files, we compile program constructs which come from files. This separation is really important for correctness, and the semantic differences have a meaningful impact on how you should read and interpret a program. Bracket will never arbitrarily access random files on your disk unless you specifically tell it the location of a source and to look there.
+So, does Bracket have files then? Yes, you have to put your code somewhere; but the main difference is that while most compilers compile files, we compile program constructs (`modules` & `components`) which come from files. This separation is really important for correctness, and the semantic differences have a meaningful impact on how you should read and interpret a program. Bracket will never arbitrarily access random files on your disk unless you specifically tell it the location of a source and to look there.
 
 ## Components
 

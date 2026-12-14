@@ -99,13 +99,13 @@ Alongside the core types, Bracket provides simple type definitions. While record
 
 The most basic form of a type definition is defining a named tuple type:
 
-```bra id="m4a8x2"
+```bra
 type Vector = (Number, Number, Number);
 ```
 
 You can also use type definitions to alias an existing type:
 
-```bra id="d8j3qf"
+```bra
 type Key = Number;
 ```
 
@@ -129,7 +129,7 @@ And if you've been waiting for me to mention arrays, you'll have to keep waiting
 
 ## Key Concepts
 
-Now that we have an understanding of the base types, we can introduce some of the modifications you can make to types to make them more powerful and provide many of the features people expect of a language and some people maybe don't expect?
+Now that we have an understanding of the base types, we can introduce some of the modifications you can apply to types to make them more powerful, and provide many of the features that people may (or may not) expect of a language.
 
 ### Polymorphism
 
@@ -301,7 +301,7 @@ However, this also means that we can't simply define a single implementation for
 For example, an implementation of addition might look something like this:
 
 ```bracket
-let (+) = match (x: Number, y: Number) => {
+let (+) = match func (x: Number, y: Number) => {
   (x: Int, y: Int) => Int.add(x, y)
 }
 ```
@@ -336,7 +336,7 @@ func (x, y) => x + y
 
 From the use of `+`, the compiler can infer that both `x` and `y` must be `Number`s. Since addition also produces a `Number`, it can infer the return type as well. By continuously collecting and applying these constraints, the compiler can eventually determine the types throughout the program without requiring explicit annotations.
 
-Well, at least it could until you remember that Bracket also allows mutation. Consider this example:
+Well, at least, it could -- until you remember that Bracket also allows mutation. Consider this example:
 
 ```bracket
 let mut x = None

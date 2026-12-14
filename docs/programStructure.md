@@ -15,7 +15,7 @@ So, does Bracket have files then? Yes, you have to put your code somewhere; but 
 
 ## Components
 
-The highest level construct in our program is a Component, every program has a Component at it's heart if you want to know more about the specific of what Components are and how they work please read the [Component Section](<TODO>), the main goal of this section is to establish where components fit into our language structure.
+The highest level construct in our program is a Component, every program has a Component at it's heart if you want to know more about the specific of what Components are and how they work please read the [Component Section](<TODO>), the main goal of this section is to establish where components fit into our programs structure.
 
 In most Bracket programs you are only going to have one program, liked named `Program` or with the name of your library, if you don't write one down the compiler will automatically wrap your entry module in a component for distribution. Components aim at providing a re-usable and cross language definition of a package that can be composed with other components to create an application.
 

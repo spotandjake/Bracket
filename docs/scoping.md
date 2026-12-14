@@ -52,7 +52,7 @@ In Bracket, functions are also allowed to capture bindings from their parent sco
 ```bra
 module Main {
   let five = 5;
-  let addFive = (a) => a + five;
+  let addFive = func (a) => a + five;
 }
 ```
 

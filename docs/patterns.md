@@ -1,3 +1,10 @@
+---
+layout: default
+title: Patterns
+permalink: /patterns/
+draft: false
+---
+
 # Patterns
 
 Patterns are a common functional programming concept used to destructure and analyze data. In Bracket, they can be used in parameter definitions, bindings, and match expressions to extract values or inspect their structure.

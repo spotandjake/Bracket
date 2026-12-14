@@ -5,7 +5,7 @@ permalink: /program-structure/
 ---
 ## Program Structure
 
-When writing code in any programming language the first problem you'll encounter is how do you structure that code? Bracket tries to solve this problem from the start by keeping things simple with a small number of utilities.
+When writing code in any programming language the first problem you'll encounter is how do you structure your program? Bracket tries to solve this problem from the start by keeping things simple with a small number of utilities and patterns.
 
 ## Sources
 

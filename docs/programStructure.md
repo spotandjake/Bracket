@@ -25,13 +25,13 @@ Again, if you're interested in exactly how and why components are like this, you
 
 ## Modules
 
-Modules are the second level of this hierarchy, and they should become very familiar as they are the main construct for organizing and abstract your code. Bracket's modules are somewhat similar to static namespaces, expect they provide more explicit signatures than you may otherwise be used to.
+Modules are the second level, and you'll **need** to be familar with these. Bracket's modules are extremely similar to static namespaces, but with more explicit signatures than you may be used to.
 
-Modules are a collection of expressions and literals. The exact contents can simply be a list of expressions that we run in-order, or can be as complex as a library for implementing a collection of different data structures. They're a way to name different certain blocks of code within the language, organize code into small, portable units, and as a way to abstract and privatize information.
+Modules are best though of like libraries, though not every module is going to be a library some may just be a place you put code. Modules can exist at the top level, inside a component or even in another module. Modules provide a strict signature based on what is being exposed and can be used to abstract code or simply organize it.
 
 Every component must have at least one module defined within it.
 
-Declaring a module is as follows:
+Declaring a module can be done as shown:
 
 ```
 module ModuleName {
@@ -39,15 +39,15 @@ module ModuleName {
 }
 ```
 
-A module provides a signature when you `expose` values. By default, everything defined within a modules is private and accessible only by the module itself and anything defined within it. If you want to be able to access one of a module's elements from outside of it, you'd need to expose it by putting the `expose` keyword at the start of the expression you want to make public. A lot of Bracket's features are designed to be opt-in to minimize the chance that you accidentally write code with unintended permissions or behaviours. `expose` can, in a way, be thought of as Bracket's version of the `public` access modifier from a language like C#, except that it only works on a per-statement level (exposing a module does not expose everything defined within that module implicitly).
+A module provides a signature when you `expose` values. By default, everything defined within a module is hidden and accessible only within the module itself. If you want to be able to access one of a module's elements from outside of it, you'd need to expose it, with the `expose` keyword. A lot of Bracket's features are designed to be opt-in to minimize the chance that you accidentally write code with unintended permissions or behaviours. Importantly, you can only use `expose` on named entities, as there's no sense in trying to directly refer to `1 + 2`, rather than a variable or function that describes that behaviour.
 
-Like components, modules also give us a nice way to compose different sections of code, but with the ability to directly understand that code. When we `expose` something from a module, we're giving access to that expression or submodule to everything above that module within the component. We can also nest modules together (define a module within a module) to create submodules, allowing for more separation and organization if so desired.
+Just like components, modules aim to give us a nice way of organizing our software and making it reusable. Modules are more useful inside of Bracket because they exist completely within inside of the program, letting the compiler have a lot more information about values and their type. We can also nest modules together (define a module within a module) to create submodules, allowing for more separation and organization if so desired.
 
 ### Top Level Statements
 
 Bracket has the following top level statements:
 
-- module
+- type
 - from
 - expose
 - abstract
@@ -77,11 +77,11 @@ abstract record User {
 
 This still lets the module sourcing `User` give access to the type, while hiding the properties which define it.
 
-The reason that there are so top-level statements is that you don't really need that many. After giving the tools for users to define their own types, modify the different tiers of access data can have, and means to configure the structure of a program, anything extra would make harder to focus on building the tools needed to solve problems. Plus, there doesn't need to be a lot of top level statements when you have the kind of expressions that Bracket has.
+The reason that there are so top-level statements because we want to make everything an expression. Unfortunately, that isn't quite possible for _everything_ needed with a program, so we've defined as small and diverse a set as possible of powerful operations to maintain programming constructs.
 
 ### Expressions
 
-In Bracket, nearly every line of code you read or write _is_ an expression. This makes it a lot easier to understand how a program is written in Bracket, as any lines dedicated to handling the structure of the program is an expression we evaluate (mathematical, logical, etc.). That power is also why there are so few top level statements in bracket, as most of the functionality of the language lies in our expressions.
+In Bracket, nearly every line of code you read or write is an expression. This makes it a lot easier to understand how a program is written in Bracket, as any lines dedicated to handling the structure of the program is an expression we evaluate (mathematical, logical, etc.). That power is also why there are so few top level statements in bracket, as most of the functionality of the language lies in our expressions.
 
 Expressions are the body of any module you write, and are what lets us write dynamic code. Bracket's expressions are what you'll use to declare and call functions, define data types and create variable of those data, and a lot of other functionality that would be done by statements in another language.
 
@@ -95,7 +95,9 @@ The syntax for the `from` statement is as follows ([]'s == optional):
 
 `from "source" include "module_name" [as "aliased_name"]`
 
-We link the specified code from the source by interfacing with whatever method is needed based on the source (file reading, database query, JSON parsing), add that module's contents to a tree of modules bodies we create during compilation, and end by adding the module's name to another tree that handles the scoping of our components and modules.
+Linking in Bracket is a rather semantic process, you tell the compiler you want to read data from a `source`, with the `from` statement like so: `from "source" include Module`, the compile reads the data from the source and pulls out the module. The `source` can be something local to your project, like another component or module, or search farther from your project via a parsed JSON object, hosted file, database hook, et cetera.
+
+Now that we have the module we want we can inject it into your program in a rather semantic manner, <TODO, SHOW A BUNDLED PROGRAM>, this is very similar to bundling, however, because the compiler is able to separate your program into a static structure and a set of modules, we can still achieve similar performance to compilers that link later on. The static structure of your program actually gives Bracket a much better understanding of how your specific program fits together than most compilers would be able to deduce.
 
 How `from` works is that, at compile time, we pull the text from our source, the method for which depends on what kind of source it is, and search through to find the defined module. Once we find the associated module, there are two things that Bracket does to process it. First, we take the module with its name, and a prepended hash of its contents as a way to ensure uniqueness if there are multiple modules with the same name from different sources, and stick it into a tree that defines the component-module hierarchy of the program for resolving scope. Secondly, we store the module's body in a separate tree, again for scoping purposes.
 

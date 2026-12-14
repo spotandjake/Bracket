@@ -1,3 +1,10 @@
+---
+layout: default
+title: Errors
+permalink: /errors/
+draft: false
+---
+
 # Errors
 
 Error handling in Bracket is relatively simple, largely because the language doesn't have runtime exceptions. Instead, errors are represented using well-typed `Result` and `Option` values, with panics reserved for cases where those aren't appropriate.

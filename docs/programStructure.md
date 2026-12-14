@@ -25,7 +25,7 @@ Again, if you're interested in exactly how and why components are like this, you
 
 ## Modules
 
-Modules are the second level, and you'll **need** to be familar with these. Bracket's modules are extremely similar to static namespaces, but with more explicit signatures than you may be used to.
+Modules are the second level of this hierarchy, and they should become very familiar as they are the main construct for organizing and abstract your code. Bracket's modules are somewhat similar to static namespaces, expect they provide more explicit signatures than you may otherwise be used to.
 
 Modules are best though of like libraries, though not every module is going to be a library some may just be a place you put code. Modules can exist at the top level, inside a component or even in another module. Modules provide a strict signature based on what is being exposed and can be used to abstract code or simply organize it.
 

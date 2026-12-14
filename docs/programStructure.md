@@ -47,9 +47,6 @@ Like components, modules also give us a nice way to compose different sections o
 
 ### Top Level Statements
 
-// can't really remember myself what these are in our language
-<Explain some of the top level statements>
-
 Bracket has the following top level statements:
 
 - module
@@ -60,24 +57,48 @@ Bracket has the following top level statements:
 - enum
 - record
 
-The reason that there are so top-level statements is that you don't really need that many. Plus, there doesn't need to be a lot of top level statements when you have the kind of expressions that Bracket has.
-<enter into why there are so few> 
+As stated above, modules are a way to organize code within Bracket, and a quite pivotal in its structure.
+
+`expose` and `abstract` are keywords that let us reveal certain modules, variables, functions, etc. to external code. While `expose` is flexible in being applied to anything in a module or the module itself, `abstract` is limited to being applied to any ADTs or data types defined within a module.
+
+For example, let's say you're writing code which needs to work a type you've defined in another module called `User`:
+
+```bra
+expose record User {
+  name: String
+}
+```
+
+While you know now what this type is within your context and can write the code you need, the module you're pulling this from never wanted to show the exact definition of `User` and its properties. Bracket lets you solve this problem with the `abstract` keyword, which can be used like so in our example:
+
+```
+abstract record User {
+  name: String
+}
+```
+
+This still lets the module sourcing `User` give access to the type, while hiding the properties which define it.
+
+The reason that there are so top-level statements is that you don't really need that many. After giving the tools for users to define their own types, modify the different tiers of access data can have, and means to configure the structure of a program, anything extra would make harder to focus on building the tools needed to solve problems. Plus, there doesn't need to be a lot of top level statements when you have the kind of expressions that Bracket has.
 
 ### Expressions
 
-In Bracket, nearly every line of code you read or write _is_ an expression.
+In Bracket, nearly every line of code you read or write _is_ an expression. This makes it a lot easier to understand how a program is written in Bracket, as any lines dedicated to handling the structure of the program is an expression we evaluate (mathematical, logical, etc.). That power is also why there are so few top level statements in bracket, as most of the functionality of the language lies in our expressions.
 
-<Finish why there are so few statements and how most things can just be an expression>
-<Enter into expressions and how they are the start of dynamic code and the body of a module>
-<Give enough info so people understand expressions but then link to an expressions page for their description>
+Expressions are the body of any module you write, and are what lets us write dynamic code. Bracket's expressions are what you'll use to declare and call functions, define data types and create variable of those data, and a lot of other functionality that would be done by statements in another language.
 
 There is a lot of important stuff around expressions in Bracket, which you can read about in the [Expressions Section](<TODO>).
 
 ## Linking
 
-`from "source" include "module_name"`
+When projects start to grow large, it is good to be able to separate the different sections of code that build it into their own separate files. The same can be said if you're trying to use code that someone else has written somewhere. For Bracket, that location could be another file (Bracket, C#, Rust, or any other language), a JSON object, or some database query. Wherever you're pulling code from to link and use in your project, the `from` statement lets you get and use it.
 
-We link the specified code from the source by interfacing with whatever method is needed based on the source (file reading, database query, JSON parsing), add that module's contents to a tree of modules bodies we create during compilation, and end by adding the module's name to another tree that handles the scoping of our components and modules. // `as` keyword //
-<Explain how linking takes from a source>
-<Linking pulls a module from the source and then we refer to the module by its name from there on out not via the file or location>
-<Explain how the program can be broken into two sets of a tree's a bunch of module bodies and then a tree of component and modules>
+The syntax for the `from` statement is as follows ([]'s == optional):
+
+`from "source" include "module_name" [as "aliased_name"]`
+
+We link the specified code from the source by interfacing with whatever method is needed based on the source (file reading, database query, JSON parsing), add that module's contents to a tree of modules bodies we create during compilation, and end by adding the module's name to another tree that handles the scoping of our components and modules.
+
+How `from` works is that, at compile time, we pull the text from our source, the method for which depends on what kind of source it is, and search through to find the defined module. Once we find the associated module, there are two things that Bracket does to process it. First, we take the module with its name, and a prepended hash of its contents as a way to ensure uniqueness if there are multiple modules with the same name from different sources, and stick it into a tree that defines the component-module hierarchy of the program for resolving scope. Secondly, we store the module's body in a separate tree, again for scoping purposes.
+
+The optional `as` component we can add to the statement is just a way to change the name you refer to a module by for convenience of the programmer, alongside a little more control over the name that it is given the component-module hierarchy.

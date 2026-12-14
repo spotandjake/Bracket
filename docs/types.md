@@ -13,7 +13,7 @@ Everything else follows from taking that ignorance seriously. If the representat
 Bracket has no `private` and no `public`. Instead, visibility is a property of where the declaration sits. A program is a tree of components and modules, and one statement moves things across its edges: `expose`. Anything not exposed is invisible to the other side and completely unnameable.
 
 - A **component** is the outermost boundary: the unit of linking and distribution, and the point at which Bracket meets another language or a host runtime. Every type that crosses it must be nameable on the other side.
-- A **module** is a static namespace inside a component. It groups definitions behind an interface of exposed modules, values, and types.
+- A **module** is a static namespace inside a component. It exposes a signature that other modules can consume, the signature can include `modules`, `values` and `types`.
 
 ### Two kinds of exposure
 

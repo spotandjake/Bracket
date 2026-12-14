@@ -51,7 +51,8 @@ module Set {
   @recursive
   let containsIn = func (chain, value) => {
     match (chain) {
-      Link(head, rest) => head == value || containsIn(unbox(rest), value),
+      Link(head, rest) when head == value => true,
+      Link(head, rest) => containsIn(unbox(reset), value),
       End => false,
     }
   }

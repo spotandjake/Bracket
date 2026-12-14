@@ -28,7 +28,7 @@ Bracket has no `private` and no `public`. Instead, visibility is a property of w
 
 The last row is the mechanism. `expose E` publishes that a type called `E` exists and that values of it may be passed, stored, and returned. It publishes nothing about how one is built or what is inside one. Outside the module `E` is a type you can hold but not open. The only things you can do with an `E` are what the module exposed alongside it.
 
-### An example
+#### An example
 
 This module implements a set of integers. Its representation is a linked chain, its interface is three functions, and only the name of the type crosses the boundary.
 

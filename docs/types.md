@@ -1,6 +1,6 @@
 # Abstract and Algebraic Data Types
 
-Bracket's data types are few: records, tuples, enums, and functions. What makes them expressive is the ability to specify its invariants, and whether its representation is private. These ideas produce the two notions that are both abbreviated as ADT: abstract data types, which hide structure, and algebraic data types, which publish it. Bracket keeps them separate through declaration.
+Bracket has relatively few primitive data types compared to most languages, just `records`, `tuples`, `enums` and `functions` with everything else being derived from these. What makes them expressive is Bracket's powerful understanding of invariants and weather a representation is abstract and visible. 
 
 ## Abstract Data Types
 

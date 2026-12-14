@@ -69,7 +69,7 @@ On the other hand, when working with specific numeric types, we can preserve tha
 
 ## Coercion
 
-In a sense, because Bracket has a numeric type hierarchy, it doesn't need implicit numeric coercion in the traditional sense. Instead, it makes use of subtyping relationships to allow values to be used as more general types without necessarily changing their underlying representation.
+Because Bracket has a numeric type hierarchy, it doesn't need implicit numeric coercion in the traditional sense. Instead, it makes use of subtyping relationships to allow values to be used as more general types without necessarily changing their underlying representation.
 
 For example, when performing an operation such as `+`, we can't simply add a `Float` and an `Integer` as though they were the same type. Instead, the operation needs to account for both types. We can generalize the operands to a common supertype, such as `Number`, and perform the operation using the appropriate numeric semantics.
 
@@ -112,4 +112,4 @@ type UInt = UInt8 where 0 <= n <= 4;
 
 This doesn't require introducing another primitive numeric representation. Instead, we're taking an existing type and restricting the values it can describe. The underlying representation is still `UInt8`, but the type system can now enforce a much stronger guarantee about the values it contains.
 
-This means we can build increasingly precise numeric types without needing to introduce a new primitive for every possible use case. Whether we're working with general mathematical operations, fixed-width integers, exact rational arithmetic, or application-specific ranges, the same underlying hierarchy gives us a consistent way to describe and reason about them, the abstract nature of these types also provides room for the compiler to choose the best representation for the type as long the behavior is transparent to the user.
+This means we can build increasingly precise numeric types without needing to introduce a new primitive for every possible use case. Whether we're working with general mathematical operations, fixed-width integers, exact rational arithmetic, or application-specific ranges, the same underlying hierarchy gives us a consistent way to describe and reason about them. The abstract nature of these types also provides room for the compiler to choose the best representation for the type as long as the behaviour is transparent to the user.

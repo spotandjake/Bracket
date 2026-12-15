@@ -8,6 +8,7 @@ draft: false
 # Components
 
 Components are the outer boundary of a Bracket program. They are how separate pieces of software (possibly written in different languages) fit together without sharing inner details or source code.
+
 ## Components and Modules
 
 Bracket has two ways to organize code: modules and components. They are easy to confuse because both can contain code and both can be nested.

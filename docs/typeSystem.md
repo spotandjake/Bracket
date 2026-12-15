@@ -147,7 +147,7 @@ To write a function that is genuinely polymorphic over all types, you can use `f
 toString: (forall a) => void;
 ```
 
-This allows the type variable to remain [universally quantified](https://en.wikipedia.org/wiki/Universal_quantification)] rather than being tied to a particular type. There are some edge cases around its application due to constraints in type inference. We'll cover those later, but the compiler will help explain why certain applications aren't valid.
+This allows the type variable to remain [universally quantified](https://en.wikipedia.org/wiki/Universal_quantification) rather than being tied to a particular type. There are some edge cases around its application due to constraints in type inference. We'll cover those later, but the compiler will help explain why certain applications aren't valid.
 
 Parametric polymorphism is powerful, but it doesn't solve every problem. What if you want to represent a value that could be either a `Number` or a `String`? Some languages use subtyping or union types for this, such as `Number | String`. In Bracket, we use ADTs to represent these alternatives explicitly:
 

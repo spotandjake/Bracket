@@ -49,7 +49,7 @@ enum Option<a> {
 
 ## Panic
 
-The final way to handle errors in Bracket is through panics, which are triggered using `fail`. This emits the supplied message to stderr and terminates the program. Panics are generally reserved for unrecoverable situations, such as runtime failures or cases where you explicitly want execution to stop.
+The final way to handle errors in Bracket is through panics, which are triggered using `fail`. This emits the supplied message to `stderr` and terminates the program. Panics are generally reserved for unrecoverable situations, such as runtime failures or cases where you explicitly want execution to stop.
 
 They are also used as a last line of defense for operations such as division by zero and out-of-bounds indexing. Bracket's refinement system encourages you to check for these cases before performing the operation, but runtime checks are still necessary when those guarantees aren't established.
 

@@ -100,6 +100,7 @@ Authors:
     - [How Inference Works](#how-inference-works)
     - [Module Boundaries](#module-boundaries)
     - [Errors and Diagnostics](#errors-and-diagnostics)
+  - [Program Example](#program-example)
 
 <div style="page-break-after: always"></div>
 
@@ -1352,3 +1353,105 @@ Sometimes, an inference error is useful in its own right. If the compiler can't 
 The goal isn't simply to make every program compile. It's to explain why something can't be inferred and, ideally, point you toward where you can provide the missing information. Fortunately, there should be relatively few cases where the compiler genuinely lacks enough information to infer a value.
 
 There are plenty of other complexities involved, but the general algorithm builds on ideas from the Calculus of Constructions, with modifications to account for Bracket's language features. The implementation gets fairly complicated, so hopefully this overview gives you a good enough understanding of how inference works without getting too deep into the theory.
+
+
+## Program Example
+
+Below is a fully featured example of a theoretically working reverse polish notation calculator:
+```rust
+component PolishNotation {
+  // A public polish notation interpreter
+  expose module PolishNotation {
+    // Standard library modules
+    from "@std/array" include Array
+    from "@std/string" include String
+    from "@std/number" include Number
+    from "@std/char" include Char
+
+    // Define our basic data types
+    provide enum Operator {
+      Add,
+      Sub,
+      Mul,
+      Div,
+    }
+    provide enum Token {
+      Number(Number),
+      Op(Operator),
+    }
+    provide enum ParseError {
+      InvalidToken(String),
+      StackUnderflow,
+      DivisionByZero,
+      InvalidExpression,
+    }
+
+    // Parse an individual token into either a number or an operator
+    let parseToken = token => {
+      match (token) {
+        "+" => Ok(Op(Add)),
+        "-" => Ok(Op(Sub)),
+        "*" => Ok(Op(Mul)),
+        "/" => Ok(Op(Div)),
+        _ => match (Number.parse(token)) {
+          Ok(value) => Ok(Number(value)),
+          Err(_) => Err(InvalidToken(token)),
+        },
+      }
+    }
+
+    // Evaluate an operator with two operands
+    provide let evaluate = (operator, lhs, rhs) => {
+      match (operator) {
+        Add => Ok(lhs + rhs),
+        Sub => Ok(lhs - rhs),
+        Mul => Ok(lhs * rhs),
+        Div when rhs == 0 => Err(DivisionByZero),
+        Div => Ok(lhs / rhs),
+      }
+    }
+
+    // Apply a token to the current stack, returning a new stack or an error
+    provide let applyToken = (token, stack) => {
+      match (token) {
+        Number(value) => Ok([value, ...stack]),
+        Op(operator) => {
+          match (stack) {
+            [rhs, lhs, ...rest] => match (evaluate(operator, lhs, rhs)) {
+              Ok(value) => Ok([value, ...rest]),
+              Err(error) => Err(error),
+            },
+            _ => Err(StackUnderflow),
+          }
+        },
+      }
+    }
+
+    // Parse an entire RPN expression, returning either the final result or an error
+    provide let parseRPN = input => {
+    let parseRPN = input => {
+      let tokens = String.split(" ", input)
+
+      let result = Array.reduce((state, token) => match (state) {
+        Err(error) => Err(error),
+        Ok(stack) => match (parseToken(token)) {
+          Ok(parsed) => applyToken(parsed, stack),
+          Err(error) => Err(error),
+        },
+      }, Ok([]), tokens)
+
+      match (result) {
+        Err(error) => Err(error),
+        Ok([value]) => Ok(value),
+        Ok(_) => Err(InvalidExpression),
+      }
+    }
+  }
+
+  // The default entry point for the program
+  expose module Main {
+    // Evaluate using the polish notation interpreter in the other module
+    print(PolishNotation.parseRPN("3 4 + 2 * 7 /")) // Should output Ok(2)
+  }
+}
+``

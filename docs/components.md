@@ -44,7 +44,7 @@ component App {
 }
 ```
 
-Here, `App` imports `Logger` and exposes `Main`. It can use `Logger`, but it cannot reach anything else unless that capability is also imported.
+Here, `App` includes `Logger` and exposes `Main`. It can use `Logger`, but it cannot reach anything else unless that capability is also included.
 
 ## How components fit together
 

@@ -27,7 +27,7 @@ The important restriction is that any bindings must exist in both alternatives. 
 
 ## Alias Patterns
 
-Alias patterns, also known as `as` patterns, allow you to bind a name to an entire value while also destructuring it. They use the `as` keyword and can be combined with any pattern. For example, `(red, green, blue) as color` destructures a tuple into its individual components while also binding the entire tuple to `color`.
+Alias patterns, also known as `as` patterns, allow you to bind a name to an entire value while also destructuring it. The use of the `as` keyword can be combined with any pattern. For example, `(red, green, blue) as color` destructures a tuple into its individual components while also binding the entire tuple to `color`.
 
 You can also use `_ as b` to match any value and bind it to `b`, which is equivalent to a named binding pattern `b`.
 

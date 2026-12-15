@@ -11,7 +11,7 @@ When writing code in any programming language the first problem you'll encounter
 
 ## Sources
 
-In most languages you start by organizing your code into files, Bracket takes a different approach, and the compiler doesn't actually know about files. Instead we have abstract sources, so what is a source and how is it different? A short description is that a source is like a container, that contains a textual representation of your code, it could be a file, a URL, or even a database connection as long as the compiler is provided with the needed tools to understand it which is left to the build system.
+In most languages, you start by organizing your code into files; Bracket, however, takes a different approach, and the compiler doesn't actually know about files. Instead, we have abstract sources. So what is a source and how is it different? A short description is that a source is like a container that contains a textual representation of your code. It could be a file, a URL, or even a database connection, as long as the compiler is provided with the needed tools to understand it is left with to build the system.
 
 So, does Bracket have files then? Kinda, you have to put your code somewhere; but the main difference is that while most compilers compile files, we compile program constructs (`modules` & `components`) which come from files. This separation is really important for correctness, and the semantic differences have a meaningful impact on how you should read and interpret a program. Bracket will never arbitrarily access random files on your disk unless you specifically tell it the location of a source and to look there.
 
@@ -19,7 +19,7 @@ So, does Bracket have files then? Kinda, you have to put your code somewhere; bu
 
 Components are the highest level construct in Bracket's organizational hierarchy. Every program is built around a component. For a more detailed explanation of what components are and how they work, see the [Component Section](<TODO>). The goal here is simply to establish their place in the structure of a Bracket program.
 
-Most Bracket programs will only contain a single component, typically named `Program` or after the project itself. If you don't explicitly declare one, the compiler will automatically wrap your entry module in a component for distribution.
+Most Bracket programs will only contain a single component, typically named `Program` or named after the project itself. If you don't explicitly declare one, the compiler will automatically wrap your entry module in a component called `Program` for distribution.
 
 Components are designed to provide reusable, language-independent definitions of software packages. Rather than building applications by collecting language specific libraries through a package manager, Bracket aims to make application development a matter of composing smaller, independent components. Each component can provide a distinct piece of functionality, with applications built by selecting and combining the pieces they need.
 
@@ -58,8 +58,6 @@ from "source" include Identifier
 ```
 
 Here, `Identifier` refers to a module or component defined within the specified source. Including a module or component links it into your program, making the items exposed through its signature available to the rest of your code.
-
-#### Expose
 
 #### Expose
 

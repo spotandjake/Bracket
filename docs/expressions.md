@@ -1,44 +1,40 @@
 # Expressions
 
-The core of what lets Bracket run are expressions. They are what Bracket is in its entirety (or at least 99% of it).
+Compared to most languages, Bracket does a lot of work through expressions. Most operations are expressions -- unless there's a good reason for them not to be. While some people may not like this, it greatly increases the composability of operations and makes the language highly orthogonal.
 
 ## General
 
-### fail
+### use
 
-We can explicitly end programming exception by panicing via the `fail` expression.
+The `use` expression allows you to bring values, types, and submodules from another module into the current scope.
 
-The syntax is as follows:
+It takes the form `use <module>.{ <items> }`, where each item can optionally be prefixed with a keyword indicating what kind of item it is. For example:
 
-`fail <string>`
+```
+use Map.{ type HashMap, module Immutable, make }
+```
 
-This is something that is best discussed in the context of how Bracket does errors, and is thus covered in depth within the [Errors section](<TODO>)
+This brings the HashMap type, Immutable submodule, and make binding into the current scope.
+
+This is particularly useful when a module contains utilities that you want to use without repeatedly qualifying them with the module name.
 
 ### assert
 
-While Bracket's inference system is very strong, it is still useful to be able to give context directly to it for identifying details and behaviours of your program. `assert` lets you, well, assert certain claims to our refinement system via an expression.
+The `assert` expression can be used to test assumptions or establish constraints.
 
-The syntax is as follows:
+It takes the form `assert <expression>`, where `expression` is a condition. If the condition evaluates to `false`, execution fails with an assertion error; otherwise, evaluation continues.
 
-`assert <expression>`
+In Bracket, `assert` is particularly useful because it can also establish refinements within the current context. This lets us make assumptions explicit and gives the compiler additional information to reason about, rather than relying on implicit assumptions.
 
-### use
+### fail
 
-It can get annoying to constantly re-access content from a module over and over again via lines like `Number.add` or `Number.y`. This is because these values, functions, etc. are not available in the scope you're working with.
+The `fail` expression can be used to panic and terminate program execution when an undesired state is reached.
 
-A fix that Bracket provides for this problem comes from the `use` expression, which lets you signal to the compiler what scope you are getting stuff from.
-
-The syntax for use is as follows ([] == optional, () == one-or-more):
-
-`use <module>. { <thing> }`
-
-The exact syntax for the thing(s) you're using does vary, where submodules being used by writing `module SubmoduleName`, type by writing `type TypeName`, or values simply by writing `valueName`. You can get multiple things by writing `use`'s contents as a comma-separated list: `use HashMap.{module AssociateTable, type Key, keyList}`.
+It takes the form `fail <string>`, where the provided string is written to `stderr` immediately before execution is terminated. See the [errors section](./errors.md) for more details on how it works and when it should be used.
 
 ## Iteration
 
-For iteration, Bracket uses the same kind of iteration as a C-stlye language, including syntax.
-
-We also have `break` and `continue` for manipulating each iteration, as borrowed from other traditional languages like C#.
+Bracket provides traditional `while` and `for` loops, along with `continue` and `break`, much like other C-style languages. However, iteration often relies on mutable state, which isn't always the best fit for Bracket's type system and programming style. Recursion is generally preferred for repeated computations, as it often leads to cleaner and more composable code, though loops remain useful when mutation is appropriate or an iterative approach makes the implementation simpler.
 
 ## Control Flow
 
@@ -50,15 +46,17 @@ This section here is to show that expressions can control the flow of a program,
 
 ### return
 
-Bracket's `return` works similarly to how other languages define it, as returns the value of whatever operand is listed on its right to the original caller.
-
-It is important to note though that a `return`, when none is present, will implicitly place a `return` at the the front of the last expression of an expression block, returning whatever is evaluated. It is still possible to explicitly write `return`(s) into your code, though their inclusion will negate the implicit `return` behaviour.
+At a surface level, `return` in Bracket should be familiar to anyone coming from a C-style language, taking the form `return <expression>`. However, Bracket uses implicit returns by default, meaning the last expression in a function is automatically returned. Once you introduce an explicit return, Bracket requires every possible program path to end with one, ensuring that return behavior is always intentional and consistent.
 
 ### Application
 
 ## Operators
 
-// thinking there needs to be more stuff here for the mathematical stuff
+Bracket uses standard C-style math functions, though the precise semantics of our `Number` type needs to be considered around their implementation. Considering the length of the surrounding report and the banality these implementations, we leave this as a thought-experiment for the reader.
+
+We also borrow from C-style languages for comparison operators around booleans: `!=`, `<`, `>`, `<=`, `>=`, and `==`.
+
+A note on `==`: when using this operator to test for equivalence, Bracket evaluates the expression through deep structural equality, going beyond check that the values themselves are equal.
 
 When trying to access from an array, Bracket does that via `[x]` as a post-fix operator to the array. Indexing begins at 0, though this is behaving more like an alias to a function on arrays.
 
@@ -74,10 +72,17 @@ The different kinds of literals we have in Bracket are as follows:
 - char
 - Array (`[> 1, 2, 3]`)
 - List (`[a,b,c, ...spread]`)
-- Functions, in a way; best described in the [Functions section](<TODO>)
+- Functions; refer to the [`function` specification](<TODO>) for more details
+- void
 
-## Let
+## Let Binds
 
-Whenever you want to declare a new variable, you'll do it via a let-expression that's started by writing `let`. This makes creating your own stuff in Bracket very orthogonal, as there's only one way to do it.
+Variables in Bracket are declared using a `let` binding expression. Yes, it's an expression that returns `void`. Keeping variable declarations as expressions helps maintain Bracket's orthogonality, allowing them to be used consistently alongside other expressions.
 
-When declaring stuff in Bracket, the default behaviour is that the value of what you made is immutable, and cannot be changed after declaration, as it helps prevent accidental run-time errors from overwriting a value and encourages good programming habits. We do recognize that there is still a need for mutable values though, which is why Bracket has the `mut` qualifier that can be placed immediately after a `let` to allow the associated value to be mutated.
+The simplest form of a let expression is `let a = b`, where `a` is the name of the binding and `b` is the value being assigned to it. You can also provide an explicit type constraint using `let a: Number = b` when you want to specify the expected type.
+
+By default, bindings are immutable. If you need to modify a binding after its declaration, you can use the optional `mut` keyword, as in `let mut a = b`. We generally recommend avoiding mutation where possible, as it can introduce runtime bugs and make programs harder to reason about. Bracket is designed to make working with immutable data straightforward.
+
+Finally, the and keyword allows you to declare multiple bindings within a single `let` expression, using the same syntax for each binding.
+
+If you want to know more about Bracket's scoping semantics, check out the [scoping section](<TODO>).

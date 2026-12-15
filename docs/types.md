@@ -1,6 +1,6 @@
 # Abstract and Algebraic Data Types
 
-Bracket has relatively few primitive data types compared to most languages, just `records`, `tuples`, `enums` and `functions` with everything else being derived from these. What makes them expressive is Bracket's powerful understanding of invariants and weather a representation is abstract and visible. 
+Bracket has relatively few primitive data types compared to most languages, just `records`, `tuples`, `enums` and `functions`, with everything else being derived from these. What makes them expressive is Bracket's powerful understanding of invariants, and whether a representation is abstract and visible. 
 
 ## Abstract Data Types
 

@@ -72,7 +72,7 @@ The different kinds of literals we have in Bracket are as follows:
 - Number, though with a lot of subtypes
 - String
 - char
-- Array
+- Array (`[> 1, 2, 3]`)
 - List (`[a,b,c, ...spread]`)
 - Functions, in a way; best described in the [Functions section](<TODO>)
 
@@ -81,4 +81,3 @@ The different kinds of literals we have in Bracket are as follows:
 Whenever you want to declare a new variable, you'll do it via a let-expression that's started by writing `let`. This makes creating your own stuff in Bracket very orthogonal, as there's only one way to do it.
 
 When declaring stuff in Bracket, the default behaviour is that the value of what you made is immutable, and cannot be changed after declaration, as it helps prevent accidental run-time errors from overwriting a value and encourages good programming habits. We do recognize that there is still a need for mutable values though, which is why Bracket has the `mut` qualifier that can be placed immediately after a `let` to allow the associated value to be mutated.
-

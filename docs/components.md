@@ -16,7 +16,7 @@ Think of a component's interface as having two sides:
 - **Exports**: what the component provides. These are the types, functions, and modules marked `expose`.
 - **Imports**: what the component needs. These are the things it pulls in with `from`, plus any capabilities the host provides.
 
-If something is not exported, the outside world cannot use it. If something is not imported, the component cannot use it. Nothing else from the host is available unless it appears in the interface, which is what makes components a good fit for sandboxing.
+If something is not `exposed`, the outside world cannot use it. If something is not `included`, the component cannot use it. Nothing else from the host is available unless it appears in the interface, which is what makes components a good fit for sandboxing.
 
 ```bra
 component Logger {

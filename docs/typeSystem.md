@@ -8,19 +8,15 @@ draft: false
 
 # Type System
 
-The type system in Bracket is probably the most complicated part of the entire language, and as such, this documentation is going to be rather long. I've tried to break it into discrete sections to make it easier to understand, but before we get into the details, I want to explain why the type system is so important and why we've taken the approach we have.
-
-Types are what tie a language together. In many ways, they almost define an entirely separate language alongside the runtime language you're used to, but they also provide a tremendous amount of power. The type system in Bracket has been carefully crafted from the ground up to provide as many proof-like guarantees as possible, while keeping that complexity out of your way and avoiding the need to learn all of the underlying theory.
+The type system in Bracket is probably the most complicated part of the entire language, as such the documentation is rather long. Types are what tie a language together. In many ways, they almost define an entirely separate language alongside the runtime language you're used to, but they also provide a tremendous amount of power and safety. The type system in Bracket has been carefully crafted from the ground up to provide as many proof like guarantees as possible, while keeping the barrier to entry low and avoiding the need to learn all of the underlying theory.
 
 ## The Type System
 
-Normally, when reading about a language's type system, you would expect to see its data types first. We're going to take a slightly different approach. Before getting into the individual types, I want to explain some of the underlying theory and how the system fits together. This should give you a better understanding of the types Bracket provides, why they exist, and what you can actually do with them.
+Rather than starting with Bracket's individual data types, we're going to take a look at some of the underlying theory and how the type system fits together. This should give you a better understanding of why these types exist and what you can do with them. You don't need to understand all of the theory, the goal is simply to build an intuition for how the system works.
 
-I also want to preface this by saying that you probably aren't going to understand everything here, and that's okay. The goal isn't to teach you all of the theory behind the type system, but rather to give you a general idea of how it works and what makes it different.
+At its core, Bracket's type system is based on the [Calculus of Constructions](https://en.wikipedia.org/wiki/Calculus_of_constructions) (CoC), a powerful foundation for describing relationships between types, values, and constraints. Rather than exposing all of this complexity directly, Bracket relies on powerful type inference to let the compiler reason about these relationships without requiring you to specify everything yourself.
 
-At its core, Bracket's type system is based on the [Calculus of Constructions](https://en.wikipedia.org/wiki/Calculus_of_constructions) (CoC). This is a fairly powerful foundation, capable of describing relationships between types, values, and constraints in ways that go far beyond traditional type systems. However, exposing all of that power directly would make the language considerably more difficult to use. Instead, Bracket hides much of the underlying complexity behind powerful type inference, allowing the compiler to reason about these relationships without requiring you to specify everything yourself.
-
-This approach isn't without its challenges, but it gives us something quite interesting: a type system that can prove properties about your programs that go far beyond simply checking whether a value is a number or a string, without requiring you to work directly with the theory that makes those guarantees possible.
+The result is a type system capable of proving properties about programs far beyond traditional type checking, without requiring developers to work directly with the theory or proofs behind those guarantees.
 
 ## Basic Types
 
@@ -28,19 +24,17 @@ Now that we have a general understanding of the core of the type system and what
 
 ### Tuples
 
-One of the simplest core types in Bracket is the tuple. You may already be familiar with tuples from other languages, but a simple way to think about them is as unnamed collections of values that can have different types.
+One of the simplest core types in Bracket is the [tuple](https://en.wikipedia.org/wiki/Tuple). You may already be familiar with tuples from other languages, but they're essentially unnamed collections of values that can have different types.
 
-In Bracket, a tuple type looks like `(Number, String, Bool)`. This describes a three-element tuple where the first element is a `Number`, the second is a `String`, and the third is a `Bool`. If you want to learn more about creating and working with tuples, we'll cover that later when discussing [expressions](<TODO>) and [patterns](<TODO>).
+In Bracket, a tuple type looks like `(Number, String, Bool)`, describing a three element tuple with a `Number`, `String`, and `Bool`, respectively. Tuples are useful when you want to group related values together without needing to give each one a name. If you want to learn more about creating and working with them, we'll cover that later when discussing [expressions](<TODO>) and [patterns](<TODO>).
 
-The basic idea behind a tuple is that sometimes you need to group multiple values together, but the individual values are simple enough that giving each of them a name isn't necessary. Rather than introducing a whole record type, you can simply group them together in a tuple.
-
-Bracket doesn't impose a limit on how many elements a tuple can contain, but a good rule of thumb is that if you're working with more than five elements, you're probably better off using a record instead. Records give those values names, making larger collections easier to understand and work with.
+Bracket doesn't impose a limit on how many elements a tuple can contain, but as a rule of thumb, if you're working with more than five elements, you're probably better off using a record. Records give values names, making larger collections easier to understand and work with.
 
 ### Records
 
-We may have already given away what records are in the previous section, but a more precise explanation is still worthwhile. While tuples are useful for grouping values together, they can become difficult to work with when representing more complex data. This is where records come in.
+We may have already given away what [records](https://en.wikipedia.org/wiki/Record_\(computer_science\)) are in the previous section, but a more precise explanation is worthwhile. While tuples are useful for grouping values together, they can become difficult to work with when representing more complex data. This is where records come in.
 
-Records work very similarly to tuples, with one important difference: instead of having unnamed elements, each element (or *field*) is given a name. This makes it much easier to understand what each value represents, especially when working with larger or more complex data structures.
+Records work similarly to tuples, with one important difference: each element (or *field*) is given a name. This makes it easier to understand what each value represents, especially in larger data structures.
 
 A simple Bracket record looks like this:
 
@@ -48,40 +42,40 @@ A simple Bracket record looks like this:
 record Vector {
   x: Number,
   y: Number,
-  z: Number
+  mut z: Number
 }
 ```
 
-In this example, we're defining a record named `Vector` with three distinct fields: `x`, `y`, and `z`. Each field has its own name and type, allowing us to represent a three-dimensional vector in a way that's both structured and easy to understand.
+Here, we're defining a record named `Vector` with three fields: `x`, `y`, and `z`. Each field has its own name and type. Fields can also be marked as mutable using the optional `mut` keyword, as demonstrated by `z`.
 
 ### Algebraic Data Types
 
-Algebraic Data Types (ADTs) are where Bracket starts to get a little more complicated. This section primarily focuses on their syntax and their role within the type system, leaving a more complete explanation of how they work and what they can represent to the [ADT section](<TODO>).
+[Algebraic Data Types](https://en.wikipedia.org/wiki/Algebraic_data_type) (ADTs) are where Bracket starts to get a little more complicated. This section focuses on their syntax and role within the type system, leaving a more complete explanation of their behaviour and applications to the [ADT section](<TODO>).
 
-An Algebraic Data Type is essentially a safe tagged union. In Bracket, ADTs are defined using the `enum` keyword. However, unlike the basic enums you may be familiar with, each value (called a *variant*) can optionally carry additional data. This data can be represented using either a record, when you want named fields, or a tuple, when unnamed fields are sufficient. Variants can also represent distinct values without carrying any additional data.
+An ADT is essentially a safe tagged union. In Bracket, ADTs are defined using the `enum` keyword. Unlike basic enums, however, each value (called a *variant*) can optionally carry additional data. This data can be represented using a record when named fields are useful, or a tuple when unnamed fields are sufficient. Variants can also represent distinct values without carrying any additional data.
 
 A basic example of an ADT in Bracket looks like this:
 
 ```bra
 enum Color {
-  /** A variant representing RGB data with explicitly named components using a record. */
+  /** A variant representing RGB data with named components. */
   RGB{ red: Number, blue: Number, green: Number },
 
-  /** A variant representing RGBA data with unnamed components using a tuple. */
+  /** A variant representing RGBA data with unnamed components. */
   RGBA(Number, Number, Number, Number),
 
-  /** A basic variant representing a distinct value. */
+  /** A variant representing a distinct value. */
   Red,
 }
 ```
 
-As you can probably already imagine, these data structures are incredibly versatile. They can represent everything from simple compass `Direction`s to more complex structures like bytecode instructions and state machines. By combining distinct variants with optional associated data, ADTs give us a way to model a wide range of problems while keeping the possible states explicit and well-defined.
+ADTs are incredibly versatile, representing everything from simple `Direction` enums to complex structures like bytecode instructions and state machines. By combining distinct variants with optional associated data, they let developers model possible program states explicitly.
 
-This ability to express and constrain the possible states of a program is one of the most important parts of Bracket's type system. It allows developers to encode program invariants directly into their data structures, giving the compiler more information to reason about and ultimately enabling much of the safety and expressiveness that Bracket aims to provide.
+This is one of the most important capabilities of Bracket's type system. By encoding program invariants directly into data structures, ADTs give the compiler more information to reason about, enabling much of the safety and expressiveness that Bracket aims to provide.
 
 ### Functions
 
-The final core data type in Bracket is the function type. While we cover functions in much more detail in the [Function section](<TODO>), it's important to understand that function types play a major role in Bracket's type system.
+The final core data type in Bracket is the function type. While we cover functions in more detail in the [Function section](./functions.md), it's important to understand their role in the type system.
 
 Function types describe the relationship between a function's parameters and its return value. For example, a function accepting two `Number` values and returning another `Number` has the following type:
 
@@ -89,53 +83,51 @@ Function types describe the relationship between a function's parameters and its
 func (Number, Number) => Number
 ```
 
-Because functions are first-class values in Bracket, their types are just as important as those of any other value. They allow the type system to reason about how functions interact, what arguments they accept, and what values they produce.
-
-This becomes particularly important when working with higher-order functions, where functions themselves become inputs and outputs of other functions. Function types are therefore a fundamental part of how Bracket expresses and checks relationships between different parts of a program.
+Because functions are first class values in Bracket, their types are just as important as those of any other value. They allow the type system to reason about what arguments functions accept, what values they produce, and how they interact with other functions. This becomes particularly important when working with higher order functions, where functions themselves become inputs and outputs of other functions.
 
 ### Type Definitions
 
-Alongside the core types, Bracket provides simple type definitions. While records and ADTs have their own self-contained definitions, type definitions allow you to give a name to an existing type, define tuple types, or attach additional constraints to a type through refinements (which we'll cover shortly).
+Alongside its core types, Bracket provides type definitions. These let you name existing types, define tuple types, or attach additional constraints through refinements (which we'll cover shortly).
 
-The most basic form of a type definition is defining a named tuple type:
+The simplest form is defining a named tuple type:
 
 ```bra
 type Vector = (Number, Number, Number);
 ```
 
-You can also use type definitions to alias an existing type:
+You can also use type definitions to alias existing types:
 
 ```bra
 type Key = Number;
 ```
 
-It's important to note that, unless you make the type [abstract](<TODO>), this relationship remains visible to the outside world. Although `Number` isn't directly compatible with `Key`, users can explicitly coerce between them using the `as` expression. For example:
+Unless a type is made [abstract](<TODO>), its relationship to the underlying type remains visible. Although `Number` isn't directly compatible with `Key`, users can explicitly coerce between them using the `as` expression:
 
 ```bra
 Key.make() as Number
 ```
 
-This allows you to introduce meaningful names for types without necessarily hiding their underlying representation.
+This lets you introduce meaningful type names without necessarily hiding their underlying representation.
 
 ### Primitives
 
-If you've been paying attention, you may have noticed that we haven't actually defined any of the primitive types like `Number`, `Bool`, or `String`. The reason for this is that these types are provided by the standard library and runtime rather than being built directly into the language itself.
+If you've been paying attention, you may have noticed that we haven't defined any primitive types like `Number`, `Bool`, or `String`. That's because these types are provided by the standard library and runtime rather than being built into the language itself.
 
-Since these types are abstract to the user, their underlying implementations aren't particularly important. However, if you're curious, they're built on top of the existing type system using a combination of low-level built-in types and operations provided by the host environment. We won't go into those details here, as they're largely implementation details.
+Since these types are abstract to the user, their underlying implementations aren't particularly important. They're built on top of the existing type system using a combination of low-level built-in types and host provided operations, but those are largely implementation details.
 
-We'll discuss some of the properties of these types, along with numbers in particular, in [other sections](<TODO>).
+We'll cover some of their properties, particularly those of numbers, in other sections.
 
 And if you've been waiting for me to mention arrays, you'll have to keep waiting. We'll get to those in a bit.
 
 ## Key Concepts
 
-Now that we have an understanding of the base types, we can introduce some of the modifications you can apply to types to make them more powerful, and provide many of the features that people may (or may not) expect of a language.
+Now that we've covered the base types, we can look at how they can be extended and combined to provide more powerful features and guarantees.
 
 ### Polymorphism
 
-The first thing we should discuss is polymorphism. Anyone who has spent much time programming knows that polymorphism is essential for writing reusable code. Without it, you'd often end up needing a separate implementation for every possible type you want to work with.
+The first concept we should discuss is polymorphism. Anyone who has spent much time programming knows it's essential for writing reusable code. Without it, you'd often need a separate implementation for every type you want to work with.
 
-Bracket takes a somewhat different approach to polymorphism than you might be used to. We don't have traditional ad-hoc polymorphism, where you can provide different implementations of the same operation for different types. Instead, we primarily rely on parametric polymorphism. If you're familiar with functional languages like OCaml or Haskell, you've probably encountered this before.
+Bracket takes a somewhat different approach to polymorphism than you might be used to. Rather than traditional [ad-hoc polymorphism](https://en.wikipedia.org/wiki/Ad_hoc_polymorphism), where different types can provide different implementations of the same operation, we primarily rely on [parametric polymorphism](https://en.wikipedia.org/wiki/Parametric_polymorphism). If you're familiar with functional languages like OCaml or Haskell, you've probably encountered this before.
 
 Let's start with a simple example:
 
@@ -147,32 +139,32 @@ enum List<a> {
 }
 ```
 
-Here, `a` is what's known as a type parameter (they can exist on any type definition). It allows us to define a type that can be used with different types without having to define a separate `List` for each one. However, `a` is still bound to a particular type for each application of `List`. For example, when you create a list of numbers like `[1, 2, 3]`, its type is `List<Number>`. A list of strings would instead have the type `List<String>`.
+Here, `a` is a type parameter, which allows us to define a type that works with many different types without needing a separate `List` for each one. Each application of `List` still uses a particular type: for example, a list of numbers has the type `List<Number>`, while a list of strings has the type `List<String>`.
 
-If you want to write a function that is genuinely polymorphic over all types, you can use `forall` to explicitly quantify over a type parameter. For example:
+To write a function that is genuinely polymorphic over all types, you can use `forall` to explicitly quantify over a type parameter:
 
 ```bra
-toString: (forall a) => void
+toString: (forall a) => void;
 ```
 
-This allows a type variable to be quantified over rather than being tied to one particular type. There are, however, some edge cases around its application due to constraints in [type inference](<TODO>). We'll cover those in more detail later, but the compiler will help guide you through these cases and explain why certain applications aren't valid.
+This allows the type variable to remain [universally quantified](https://en.wikipedia.org/wiki/Universal_quantification)] rather than being tied to a particular type. There are some edge cases around its application due to constraints in type inference. We'll cover those later, but the compiler will help explain why certain applications aren't valid.
 
-Parametric polymorphism is still incredibly powerful, but it doesn't solve every problem. For example, what if you want to represent a value that could be either a `Number` or a `String`? In some languages, you might use a subtyping-based approach, such as `Number | String`. In Bracket, we use ADTs to represent these alternatives explicitly:
+Parametric polymorphism is powerful, but it doesn't solve every problem. What if you want to represent a value that could be either a `Number` or a `String`? Some languages use subtyping or union types for this, such as `Number | String`. In Bracket, we use ADTs to represent these alternatives explicitly:
 
 ```bra
 enum Key {
   NumericKey(Number),
   StringKey(String)
-}
+};
 ```
 
-This gives us a type that can represent either a numeric key or a string key, with each possibility represented by its own variant. Unlike simply treating one type as another through subtyping, this lets the compiler track which variant a value represents and allows you to safely match against it at runtime.
+This creates a type that can represent either a numeric key or a string key, with each possibility represented by its own variant. The compiler can track which variant a value represents, allowing you to safely distinguish between them through pattern matching.
 
 ### Recursive Types
 
 The next thing we should discuss is recursive types. If you've already read the documentation on functions, this should feel pretty familiar.
 
-Just like functions, types in Bracket aren't recursive by default. This is a deliberate design decision that prevents accidental recursion and makes it easier to reason about how types are defined. When you do want a type to refer to itself, you can explicitly opt into recursion using `@recursive`.
+Just like functions, types in Bracket aren't recursive by default. This is a deliberate design decision that prevents accidental recursion and makes type definitions easier to reason about. When you do want a type to refer to itself, you can explicitly opt into recursion using `@recursive`.
 
 For example, let's revisit the `List<a>` type from the previous section:
 
@@ -184,20 +176,20 @@ enum List<a> {
 }
 ```
 
-Here, `List<a>` contains another `List<a>` as part of its `Cons` variant. This is what makes it recursive: each element can refer to another list, allowing us to represent collections of arbitrary length.
+Here, `List<a>` contains another `List<a>` within its `Cons` variant. This allows us to represent collections of arbitrary length.
 
-Recursion isn't limited to ADTs, either. Bracket also supports recursive definitions on basic types and records. For example, you can define a recursive tuple type like this:
+Recursion isn't limited to ADTs, either. Bracket also supports recursive definitions on basic types and records. For example:
 
 ```bra
 @recursive
 type TreeNode = (Number, Option<TreeNode>, Option<TreeNode>)
 ```
 
-This defines a tree node containing a `Number` and two optional child nodes. Notice that we're using `Option` here rather than directly referencing `TreeNode`. This is important because it gives us a way to represent the absence of a child node, allowing the recursive definition to eventually terminate rather than requiring an infinite structure.
+This defines a tree node containing a `Number` and two optional child nodes. Using `Option` allows the tree to terminate by representing nodes without children, rather than requiring an infinite structure.
 
-There is, however, an important constraint on recursive types: the recursive definition must eventually be able to resolve to a non-recursive component. In other words, there must be a way to construct a value without requiring another instance of the same recursive type indefinitely. This prevents the creation of infinite types that could never actually be constructed.
+Recursive types must also have a way to resolve to a non-recursive component. In other words, there must be a way to construct a value without requiring another instance of the same recursive type indefinitely. This prevents definitions that could only describe infinitely nested structures.
 
-Bracket also supports mutual recursion, allowing multiple type definitions to refer to one another within the same recursive declaration:
+Bracket also supports mutual recursion, allowing multiple types to refer to one another within the same recursive declaration:
 
 ```bra
 @recursive
@@ -210,49 +202,45 @@ and enum Odd {
 }
 ```
 
-This allows us to express relationships between types that would otherwise be difficult or impossible to define independently.
+This allows us to express relationships between types that would otherwise be difficult to define independently.
 
-The important thing to remember is that recursion is always explicit. Rather than allowing types to accidentally refer back to themselves, Bracket requires you to declare when recursive definitions are intended.
+The important thing to remember is that recursion is always explicit. Types must opt into recursive definitions rather than accidentally referring back to themselves.
 
 ### Refinements
 
-Refinements may be where we lose some people, but the important thing to understand is that Bracket exposes a relatively simple syntax for what is actually a fairly complex feature.
+[Refinements](https://en.wikipedia.org/wiki/Refinement_type) may be where we lose some people, but the important thing to understand is that Bracket exposes relatively simple syntax for what is actually a fairly complex feature.
 
-One of the main reasons we chose such a powerful type system is that Bracket wants runtime errors to be extremely specific and, ideally, limited to things you would reasonably expect to fail. One of the biggest hurdles to achieving this is dealing with operations that are only valid for a portion of their input domain.
+One of the goals of Bracket's type system is to make runtime errors as specific and predictable as possible. A major challenge is dealing with operations that are only valid for a portion of their input domain.
 
-For example, consider accessing an array with `arr[i]`. This operation is only valid when `i` is within the bounds of the array. In many languages, this is something you have to remember to check yourself. In Bracket, we use refinements to express these constraints directly in the type system.
+For example, accessing an array with `arr[i]` is only valid when `i` is within the array's bounds. In many languages, this is something you have to check yourself. In Bracket, refinements let us express these constraints directly in the type system.
 
-A regular language might describe an array access function with a signature like:
-
-```bra
-Array.get(length: Number, arr: Array<a>) => a
-```
-
-In Bracket, we can express the additional constraint like this:
+A regular language might describe an array access function like this:
 
 ```bra
-Array.get(length: Number, arr: Array<a> where length < arr.length) => a
+Array.get(length: Number, arr: Array<a>) => a;
 ```
 
-What this tells us is that the arguments must satisfy not only the function's ordinary type signature, but also the constraint placed on them. In this case, `length` must be less than the length of the array. If the compiler cannot prove that this constraint holds, it will warn you, and the operation will still be checked at runtime. This warning is intended to encourage you to establish that the operation is safe rather than simply relying on a runtime failure.
+In Bracket, we can express the additional constraint:
 
-There are some interesting subtleties here, though. What happens when `length` comes from user input? We obviously can't know its value at compile time. This is where the real power of refinements comes in: the constraint doesn't necessarily require us to know the exact value of `length`, but instead allows the compiler to reason about its possible range of values.
+```bra
+Array.get(length: Number, arr: Array<a> where length < arr.length) => a;
+```
 
-For example, if we can establish that the range of possible values for `length` is always less than the length of the array, then we can prove the constraint without needing an additional runtime check.
+This tells us that the arguments must satisfy not only the ordinary type signature but also the specified constraint. If the compiler cannot prove that the constraint holds, it will warn you, and the operation will still be checked at runtime. These warnings encourage you to establish that an operation is safe rather than simply relying on runtime failures.
 
-Bracket does give up some of the power of more expressive refinement systems by exposing a relatively simple syntax. As a result, refinements don't automatically provide explicit compile-time guarantees in every situation. Instead, they give the compiler more information to reason about, allowing it to warn when a constraint cannot be established and eliminate runtime checks whenever it can prove that an operation is safe.
+Of course, what happens when `length` comes from user input? We can't know its exact value at compile time. However, refinements allow the compiler to reason about possible values rather than requiring every value to be known in advance. If we can establish that `length` is always less than the array's length, the compiler can prove the constraint without requiring an additional runtime check.
 
-This is a big part of how Bracket aims to make runtime failures more predictable while keeping the type system practical to use.
+Bracket deliberately exposes a simpler refinement syntax than more expressive refinement systems. Rather than providing explicit compile-time guarantees in every situation, refinements give the compiler additional information to reason about, allowing it to warn when constraints cannot be established and eliminate runtime checks when they can.
 
-We can also take advantage of a more expressive set of refinements in the compiler and runtime to ensure our standard library is far safer than the average language.
+This is a big part of how Bracket aims to make runtime failures more predictable while keeping the type system practical to use. The compiler and runtime can also take advantage of more expressive refinements internally, allowing us to build a standard library with stronger safety guarantees.
 
 ### Expansion & Arrays
 
-Some of you may have noticed that I still haven't talked about arrays. Well, for the one person in the back of the room who's been waiting, here it is: Bracket has arrays by not having arrays. What do I mean by that?
+Some of you may have noticed that I still haven't talked about arrays. Well, for the one person in the back of the room who's been waiting, here it is: Bracket has arrays by not having arrays.
 
-Instead of implementing arrays as a distinct data structure, Bracket implements **type expansion**. Remember that everything is abstract to the execution environment. This means that, unless something is explicitly a reference, the compiler is free to expand its type and inline its structure.
+Instead of implementing arrays as a distinct data structure, Bracket uses [**type expansion**](https://www.cis.upenn.edu/~sweirich/papers/ssgip-journal.pdf). Since types are abstract to the execution environment, the compiler can expand and inline their structure unless something is explicitly a reference.
 
-Consider the following example:
+Consider a standard linked list:
 
 ```bracket
 @recursive
@@ -262,31 +250,29 @@ enum List<a> {
 }
 ```
 
-This defines a fairly standard linked list. The important detail here is `Ref`, which indicates that the connection between elements is a reference. Each element can therefore exist as a distinct object, connected to the next through a reference.
+Here, `Ref` means each element can exist as a distinct object, connected to the next through a reference.
 
-An array, on the other hand, can be defined like this:
+An array, on the other hand, can be defined without references:
 
 ```bracket
 @recursive
 enum Array<a, length: Number> {
-  Cons(a, Array<a>) where length > 0,
+  Cons(a, Array<a, length - 1>) where length > 0,
   Nil where length == 0
 }
 ```
 
-Notice that we haven't used `Ref` here. Because of this, the compiler is free to expand the type during allocation. For example, an array with two elements could be expanded into `Cons(a, Cons(a, Nil))`, and stored inline as `a a Nil` in memory. Unlike the linked list, its elements don't need to be separate objects connected by references.
+Without `Ref`, the compiler can expand the structure during allocation. An array with two elements, for example, could become `Cons(a, Cons(a, Nil))`, stored inline as `a a Nil`. Its elements don't need to be separate objects.
 
-I keep emphasizing that everything is abstract because this doesn't mean Bracket guarantees that references always remain references, or that an inline value will never involve indirection. The compiler is free to choose whatever representation makes the most sense based on the optimizations it can perform. Type expansion simply gives it the flexibility to make those decisions.
+This doesn't guarantee that references always remain references or that inline values never involve indirection. The compiler is free to choose the representation that best suits its optimizations.
 
-You may have also noticed that we're using refinements when defining `Array`. These constraints let us describe how the structure of the type must correspond to its length. This is a particularly interesting property because it allows us to express the shape of a data structure in terms of a value.
+The refinements on `Array` let us describe its structure in terms of its length. This also means we can describe dynamic arrays, where the length is determined at creation rather than fixed ahead of time. For example, `Array.make(input())` could use a user-provided length. Even if that length isn't known at compile time, the compiler can still prove an access is valid if it can establish that the index is within bounds.
 
-A dynamic array can be thought of as a case where `length` is polymorphic over a range of values rather than being fixed to a particular type-level value. Its application is determined when the array is created. For example, `Array.make(input())` could use a length supplied by the user. If we can establish that an index is within the range of that length, we can prove that the access is valid, even when the length wasn't known ahead of time.
+Together, type expansion and refinements let us describe arrays using Bracket's existing type system, without needing a dedicated array implementation or special rules.
 
-This is where expansion and refinements become particularly powerful together. Rather than needing a dedicated array implementation with its own special rules, we can describe arrays using the same type system and let the compiler determine how best to represent them.
+### Type Hierarchies
 
-### Subtyping
-
-The final thing you should probably understand is how type hierarchies fit into Bracket. While Bracket doesn't provide traditional subtyping polymorphism, it does allow us to express relationships between types.
+The final thing you should understand is how type hierarchies fit into Bracket. While Bracket doesn't provide traditional subtyping polymorphism, it does let us express relationships between types.
 
 For example, we can define a numeric hierarchy using a union type:
 
@@ -294,49 +280,56 @@ For example, we can define a numeric hierarchy using a union type:
 type Number = Int | Float;
 ```
 
-This doesn't mean that `Number` is simply an `Int` or a `Float`. Instead, it describes a type whose possible values can belong to either of those types. This gives us a way to establish a relationship between `Int`, `Float`, and `Number`, without requiring the compiler to treat them as interchangeable.
+This describes a type whose values can be either `Int` or `Float`, establishing a relationship between them without making the types interchangeable.
 
-However, this also means that we can't simply define a single implementation for `Number` and expect it to work for every type in the hierarchy. Instead, we define a mapping between the types, somewhat similar to how [type classes](https://en.wikipedia.org/wiki/Type_class) work.
+However, we can't simply define one implementation for `Number` and expect it to work for every type in the hierarchy. Instead, we define mappings between types, somewhat similar to how [type classes](https://en.wikipedia.org/wiki/Type_class) work.
 
-For example, an implementation of addition might look something like this:
+For example, an implementation of addition might look like this:
 
 ```bracket
 let (+) = match func (x: Number, y: Number) => {
-  (x: Int, y: Int) => Int.add(x, y)
+  (x: Int, y: Int) => Int.add(x, y),
+  (x: Float, y: Float) => Float.add(x, y),
+  (x: Int, y: Float) => Float.add(Int.toFloat(x), y),
+  // ...etc
 }
 ```
 
-I won't go into too much detail here. If you want to understand the mechanics of pattern matching, you can read more about it in the [pattern matching section](<TODO>). The basic idea is that we can provide a monomorphic set of exhaustive behaviours for the possible combinations of types. These combinations can be determined statically at compile time or matched at runtime, allowing us to build fairly complex type hierarchies without introducing traditional subtyping polymorphism.
+The basic idea is that we provide a monomorphic set of exhaustive behaviours for the possible combinations of types. These combinations can be resolved statically at compile time or matched at runtime, allowing us to build complex type hierarchies without traditional subtyping.
 
-This isn't something we necessarily expect people to use extensively in everyday Bracket code. Its primary purpose is to enable convenient abstractions like our numeric type, while keeping the underlying type system relatively simple.
+You probably won't need to use this extensively in everyday Bracket code. Its primary purpose is to enable convenient abstractions like the numeric type while keeping the underlying type system relatively simple.
 
 ## Type Inference
 
-Now that we understand the type system, it's time to talk about type inference. The basic idea is pretty simple: having a fully typed program is great because it helps prevent bugs, but writing out every type can be tedious and clutter your code. Most of the time, the compiler can figure out what types you intended anyway.
+Now that we understand the type system, it's time to talk about type inference. The basic idea is pretty simple: fully typed programs help prevent bugs, but writing out every type can be tedious and clutter your code. Most of the time, the compiler can figure out what types you intended anyway.
 
-The nice thing about type inference is that you're still free to write explicit types whenever you want. You don't have to choose between inference and type annotations. However, I can pretty much guarantee that once you get comfortable leaning into inference, you'll appreciate how much cleaner it makes your code.
+The nice thing about type inference is that you're still free to write explicit types whenever you want. You don't have to choose between inference and type annotations. Once you get comfortable leaning into inference, you'll appreciate how much cleaner it makes your code.
 
-For anyone familiar with type inference in more traditional languages, such as C++ with `auto` or TypeScript, I want to take a moment to explain that Bracket's approach is quite different. While those languages do a reasonable job of inferring types, their inference systems have different limitations and sometimes rely on contextual assumptions or fallbacks like `any` when inference becomes difficult. This is partly because their type systems weren't designed around inference as a central property.
+If you're familiar with type inference in languages like C++ (`auto`) or TypeScript, Bracket's approach is quite different. Those languages have their own limitations and sometimes rely on contextual assumptions or fallbacks like `any` when inference becomes difficult. Many of the decisions we've made about Bracket's type system and syntax are specifically intended to make inference work well.
 
-Many of the decisions we've made about Bracket's type system, types, and syntax are specifically intended to make inference work well. One of the most important properties here is **principality**. Put simply, principality means that inference should produce a most general valid type rather than arbitrarily choosing between multiple possibilities. In Bracket, this means that when we apply an operation to a type, there must be a uniquely determined most general type that satisfies the operation within the current scope.
+One of the most important properties here is **principality**. Put simply, principality means that inference should produce the most general valid type rather than arbitrarily choosing between multiple possibilities. In Bracket, this means finding the most general type that satisfies an operation's constraints within the current scope.
 
-For example, `(+)` can only be defined for `Number` within a given scope. This means that when the compiler encounters `x + y`, it knows that both operands must be `Number`s and that the result must also be a `Number`. This gets a little more complicated when we introduce type hierarchies, but because those are largely statically determined, with some runtime matching where necessary, each nominal type hierarchy can still be handled independently during inference.
+For example, `+` can only be defined for `Number` within a given scope. When the compiler encounters `x + y`, it knows that both operands must be `Number`s and that the result must also be a `Number`. This gets a little more complicated with type hierarchies, but because their implementations are largely determined statically, with runtime matching where necessary, each nominal type hierarchy can still be handled independently during inference.
 
-So how does this actually work? At a high level, the compiler walks through your program and collects constraints about the types of different expressions. For example, when it encounters something like:
+### How Inference Works
+
+At a high level, the compiler walks through your program and collects constraints about the types of different expressions. For example:
 
 ```bracket
 let a = 1
 ```
 
-It knows that `a` must be a `Number` because `1` is a `Number`. We can take this further with functions. Consider:
+Since `1` is a `Number`, the compiler can infer that `a` is also a `Number`.
+
+We can take this further with functions:
 
 ```bracket
 func (x, y) => x + y
 ```
 
-From the use of `+`, the compiler can infer that both `x` and `y` must be `Number`s. Since addition also produces a `Number`, it can infer the return type as well. By continuously collecting and applying these constraints, the compiler can eventually determine the types throughout the program without requiring explicit annotations.
+From the use of `+`, the compiler can infer that both `x` and `y` must be `Number`s. Since addition also produces a `Number`, it can infer the return type as well. By collecting and applying these constraints, the compiler can determine types throughout the program without requiring explicit annotations.
 
-Well, at least, it could -- until you remember that Bracket also allows mutation. Consider this example:
+Well, at least, it could -- until you remember that Bracket also allows mutation. Consider:
 
 ```bracket
 let mut x = None
@@ -345,34 +338,34 @@ x = Some(1)
 print(x)
 ```
 
-If we tried to infer types purely by walking through the program linearly, we'd run into a problem. When we first encounter `x`, we can infer that it has the type `Option<a>`, but we don't yet know what `a` should be. We only discover that information later, when `x` is assigned `Some(1)`.
+If we inferred types purely by walking through the program linearly, we'd run into a problem. When we first encounter `x`, we can infer that it has type `Option<a>`, but we don't yet know what `a` should be. We only discover that information later, when `x` is assigned `Some(1)`.
 
-The solution is to initially give `x` the type `Option<Weak>`. A `Weak` type is essentially an unresolved type variable that can be filled in as more information becomes available. When we eventually encounter `Some(1)`, we can resolve `Weak` to `Number` and propagate that information back to the earlier uses of `x`. If we never find enough information to resolve it, it remains `Weak`, which essentially acts as an abstract type.
+The solution is to initially give `x` the type `Option<Weak>`. A `Weak` type is essentially an unresolved type variable that can be filled in as more information becomes available. When we eventually encounter `Some(1)`, we can resolve `Weak` to `Number` and propagate that information back to earlier uses of `x`. If we never find enough information to resolve it, it remains `Weak`, effectively acting as an abstract type (the good news is in that case we don't really care).
 
 ### Module Boundaries
 
-There's another important part of inference that we haven't talked about yet: what happens when we reach the boundary of a module?
+There's another important part of inference we haven't discussed yet: what happens when we reach a module boundary?
 
-Not every unresolved type needs to be resolved to a concrete type. Sometimes, leaving a type unresolved is exactly what we want because it allows a function to remain polymorphic.
+Not every unresolved type needs to become concrete. Sometimes, leaving a type unresolved is exactly what we want because it allows a function to remain polymorphic.
 
-For example, consider `List.forEach`. Its implementation doesn't need to know what type of values the list contains. It simply needs to iterate over the elements and pass them to the function provided by the caller. Because the implementation never requires `a` to become a particular type, it can remain polymorphic.
+For example, consider `List.forEach`. Its implementation doesn't need to know what type of values the list contains. It only needs to iterate over the elements and pass them to the function provided by the caller. Since it never requires `a` to become a particular type, it can remain polymorphic.
 
-This means that when we reach the module boundary, the compiler can preserve that unresolved type as a polymorphic type rather than trying to resolve it to something concrete. The user of the module can then instantiate it when they actually apply the function to a particular list.
+When the compiler reaches the module boundary, it can preserve this unresolved type as a polymorphic type rather than trying to resolve it. The user of the module can then instantiate it when applying the function to a particular list.
 
-For example, if a user calls `List.forEach` with a `List<Number>`, the compiler can instantiate `a` as `Number` for that application. If they instead pass a `List<String>`, it can instantiate `a` as `String`. The implementation doesn't need to know or care about either of those types.
+For example, calling `List.forEach` with a `List<Number>` instantiates `a` as `Number`, while passing a `List<String>` instantiates it as `String`. The implementation doesn't need to know or care which type is used.
 
-This is an important distinction: an unresolved type isn't necessarily an incomplete inference. It can represent a perfectly valid polymorphic relationship that we intentionally preserve until more information is available.
+This is an important distinction: an unresolved type isn't necessarily incomplete inference. It can represent a valid polymorphic relationship that we intentionally preserve until more information is available.
 
 ### Errors and Diagnostics
 
-One of the more difficult parts of building a good inference system isn't necessarily figuring out when something is wrong, but figuring out where to report it.
+One of the more difficult parts of building a good inference system isn't figuring out when something is wrong, but deciding where to report it.
 
-As constraints are collected and propagated throughout a program, a problem can become apparent somewhere other than where it was originally introduced. For example, a type might only become incompatible after several assignments or function applications have provided enough information to resolve it. Simply reporting the last operation that caused a conflict doesn't necessarily tell the user what they actually need to fix.
+As constraints are collected and propagated throughout a program, a problem can become apparent somewhere other than where it was introduced. For example, a type might only become incompatible after several assignments or function applications provide enough information to resolve it. Simply reporting the last operation that caused a conflict doesn't necessarily tell the user what they need to fix.
 
-Good type errors need to identify the most useful location, explain which constraints couldn't be satisfied, and avoid burying the original problem under a collection of secondary errors. This is particularly difficult when inference is allowed to propagate information backwards, across mutations, or between different parts of a module.
+Good type errors need to identify useful locations, explain which constraints couldn't be satisfied, and avoid burying the original problem under secondary errors. This becomes particularly difficult when inference propagates information backwards, across mutations, or between different parts of a module.
 
-There are also cases where an error is actually a good thing. If the compiler tells you that it couldn't infer a type because there isn't enough information, that can be much more useful than silently choosing an arbitrary type or falling back to something like `any`. Likewise, an error that points out an ambiguous operation can expose a problem in the way a function or type hierarchy was defined.
+Sometimes, an inference error is useful in its own right. If the compiler can't infer a type because there isn't enough information, that's much better than silently choosing an arbitrary type or falling back to something like `any`. Similarly, an ambiguous operation can expose a problem in how a function or type hierarchy was defined.
 
-The goal isn't simply to make every program compile. It's to make sure that when something can't be inferred, the compiler can explain why, and ideally point you toward the place where you can provide the missing information. However there are very few cases where a value can't be inferred.
+The goal isn't simply to make every program compile. It's to explain why something can't be inferred and, ideally, point you toward where you can provide the missing information. Fortunately, there should be relatively few cases where the compiler genuinely lacks enough information to infer a value.
 
-There are plenty of other complexities involved in making all of this work, but the general algorithm is based on the ideas behind the Calculus of Constructions, with some modifications to account for Bracket's language features. The actual implementation gets fairly complicated, so hopefully this high-level overview gives you a good enough idea of how inference works without getting too deep into the theory.
+There are plenty of other complexities involved, but the general algorithm builds on ideas from the Calculus of Constructions, with modifications to account for Bracket's language features. The implementation gets fairly complicated, so hopefully this overview gives you a good enough understanding of how inference works without getting too deep into the theory.

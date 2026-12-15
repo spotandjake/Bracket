@@ -109,7 +109,6 @@ The boundary does not try to describe everything. Some features stay inside the 
 - **First-class functions and closures** are values in Bracket, but they do not have a portable meaning across a component boundary. A closure may capture state that the other side cannot see. The boundary uses named functions instead.
 - **References and shared mutation** do not cross directly. Components do not share memory. Plain data is copied, and state that needs identity is represented by an abstract type and accessed through operations. You can emulate a lot of this with resources (much like classes) where the resource owns the state, and the other side interacts through its operations. This keeps the boundary safe and keeps each side's representation private.
 - **The numeric hierarchy** is richer than a boundary needs. A boundary type has to be a concrete numeric type, such as a 32-bit integer or a 64-bit float. Inside the component, you can still write code that works with the more general numeric types, but the boundary just has to pick a concrete representation.
-- **Recursive types** need a finite representation, but that does not mean they cannot cross. Indirections could be inserted so the other side sees a finite structure, but that is merely an implementation detail.
 
 ## A small example
 

@@ -51,7 +51,7 @@ Here, `App` includes `Logger` and exposes `Main`. It can use `Logger`, but it ca
 At a high level, the model is simple:
 
 1. You write a component and decide what it exposes.
-2. The compiler turns that exposed surface into a description other components can use.
+2. The compiler turns that exposed surface into a contract other components can fulfill or consume.
 3. Another component can be written against that description.
 4. When the program is assembled, the two interfaces are connected. Values that cross the boundary are translated into a form both sides understand.
 

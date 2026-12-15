@@ -3,7 +3,7 @@
 Authors:
 * Jake Follest - 0797420
 * Liam Clinton - 0809316
-* Paul Olteanu - <TODO>
+* Paul Olteanu - 0843576
 
 - [Bracket](#bracket)
   - [Philosophy \& Motivation](#philosophy--motivation)
@@ -155,7 +155,7 @@ Rather than allowing programs to access system functionality directly, we expect
 
 ### Data Abstraction
 
-Bracket doesn't expose raw memory addresses, pointers, or concrete object layouts. Instead, developers work with abstract objects through defined interfaces, leaving their representation entirely to the compiler and runtime.Importantly, objects aren't guaranteed to correspond to any particular memory allocation, or even to exist in memory at all. Implementations might use WebAssembly GC, specialized allocation strategies, or eliminate allocations entirely through optimization.
+Bracket doesn't expose raw memory addresses, pointers, or concrete object layouts. Instead, developers work with abstract objects through defined interfaces, leaving their representation entirely to the compiler and runtime. Importantly, objects aren't guaranteed to correspond to any particular memory allocation, or even to exist in memory at all. Implementations might use WebAssembly GC, specialized allocation strategies, or eliminate allocations entirely through optimization.
 
 By keeping memory representation outside the language, Bracket can prevent entire classes of memory-safety vulnerabilities, including buffer overflows and many forms of heap and stack corruption.
 
@@ -181,7 +181,7 @@ When writing code in any programming language the first problem you'll encounter
 
 In most languages, you start by organizing your code into files; Bracket, however, takes a different approach, and the compiler doesn't actually know about files. Instead, we have abstract sources. So what is a source and how is it different? A short description is that a source is like a container that contains a textual representation of your code. It could be a file, a URL, or even a database connection, as long as the compiler is provided with the needed tools to understand it is left with to build the system.
 
-So, does Bracket have files then? Kinda, you have to put your code somewhere; but the main difference is that while most compilers compile files, we compile program constructs (`modules` & `components`) which come from files. This separation is really important for correctness, and the semantic differences have a meaningful impact on how you should read and interpret a program. Bracket will never arbitrarily access random files on your disk unless you specifically tell it the location of a source and to look there.
+So, does Bracket have files then? Kind of, you have to put your code somewhere; but the main difference is that while most compilers compile files, we compile program constructs (`modules` & `components`) which come from files. This separation is really important for correctness, and the semantic differences have a meaningful impact on how you should read and interpret a program. Bracket will never arbitrarily access random files on your disk unless you specifically tell it the location of a source and to look there.
 
 ### Components
 
@@ -1454,4 +1454,6 @@ component PolishNotation {
     print(PolishNotation.parseRPN("3 4 + 2 * 7 /")) // Should output Ok(2)
   }
 }
-``
+```
+
+At least its under 45 pages right??? right??

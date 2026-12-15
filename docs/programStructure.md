@@ -2,6 +2,7 @@
 layout: default
 title: Program Structure
 permalink: /program-structure/
+draft: false
 ---
 
 ## Program Structure

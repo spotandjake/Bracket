@@ -9,14 +9,6 @@ draft: false
 
 Components are the outer boundary of a Bracket program. They are how separate pieces of software (possibly written in different languages) fit together without sharing inner details or source code.
 
-## Components and Modules
-
-Bracket has two ways to organize code: modules and components. They are easy to confuse because both can contain code and both can be nested.
-
-A **module** is a namespace. It groups related types and functions and controls what is visible through `expose`. Modules are resolved at compile time and have no independent existence at runtime. They are how you organize code inside a program.
-
-A **component** is a boundary. It is the unit that can be developed, distributed, and connected to other software independently. A component has an interface: the things it exposes to the outside and the things it needs from the outside. Everything else is private.
-
 ## The interface is the contract
 
 A component's interface has two sides:
@@ -38,7 +30,7 @@ component Logger {
 }
 ```
 
-Here, `Logger` is the component. `Logger` is also the module that forms its public interface. The enum and the function are exported; everything else is private. The component needs nothing from the outside. A component that uses it imports that interface:
+Here, `Logger` is the component. `Logger` is also the module that forms its public interface. The enum and the function are exposed; everything else is internal. The component needs nothing from the outside. A component that uses it imports that interface:
 
 ```bra
 component App {
@@ -51,8 +43,6 @@ component App {
   }
 }
 ```
-
-That is the whole capability model, as expressed through the type system.
 
 ## How components fit together
 

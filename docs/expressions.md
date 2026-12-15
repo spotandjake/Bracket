@@ -1,3 +1,10 @@
+---
+layout: default
+title: Expressions
+permalink: /expressions/
+draft: false
+---
+
 # Expressions
 
 Compared to most languages, Bracket does a lot of work through expressions. Most operations are expressions -- unless there's a good reason for them not to be. While some people may not like this, it greatly increases the composability of operations and makes the language highly orthogonal.

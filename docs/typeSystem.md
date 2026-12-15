@@ -329,7 +329,7 @@ func (x, y) => x + y
 
 From the use of `+`, the compiler can infer that both `x` and `y` must be `Number`s. Since addition also produces a `Number`, it can infer the return type as well. By collecting and applying these constraints, the compiler can determine types throughout the program without requiring explicit annotations.
 
-Well, at least, it could -- until you remember that Bracket also allows mutation. Consider:
+Well, at least, it could — until you remember that Bracket also allows mutation. Consider:
 
 ```bracket
 let mut x = None

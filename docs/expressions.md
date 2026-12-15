@@ -10,6 +10,10 @@ The core of what lets Bracket run are expressions. They are what Bracket is in i
 
 ### continue
 
+### fail
+
+`fail <string>`
+
 ### assert
 
 ### use

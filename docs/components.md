@@ -76,7 +76,9 @@ WIT describes:
 - **Resources**: opaque handles to things that have identity and cannot simply be copied, such as a file, a connection, or a database. The other side can use a resource through its operations, but cannot inspect its representation.
 - **A small set of data types**: primitives, records, variants, lists, options, results, and a few others. These are the shapes that can be described without committing to a particular language's representation.
 
-If you have used a REST API, the idea is similar. The API describes the operations and data shapes, not how the server implements them. A world is like the full API surface of a service: everything it exposes and everything it needs.
+If you've ever used a REST API, the idea is fairly similar. The API describes the available operations and data structures, not how the server actually implements them.
+
+A world is essentially the full API surface of a service, describing everything it exposes and everything it depends on. A package is more like the server itself, which can expose several smaller APIs or worlds.
 
 WIT deliberately leaves out things that would make the boundary leak implementation details. It has no user-defined generics, no first-class functions or closures, no exceptions, and no shared memory. Those features are useful inside a language, but they do not have a portable meaning across languages.
 

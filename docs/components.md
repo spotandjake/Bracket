@@ -11,7 +11,7 @@ Components are the outer boundary of a Bracket program. They are how separate pi
 
 ## The interface is the contract
 
-Think of a component's interface as having two sides:
+Components have a signature that includes a set of imports and a set of exports. Exports are the things `exposed` to the outside world from the component, and imports are the things `included` from the host.
 
 - **Exports**: what the component provides. These are the types, functions, and modules marked `expose`.
 - **Imports**: what the component needs. These are the things it pulls in with `from`, plus any capabilities the host provides.
@@ -57,7 +57,9 @@ At a high level, the model is simple:
 
 Components are useful for three reasons: a component can be written once and used from several languages, it can be replaced without rebuilding the rest of the program, and its interface makes dependencies visible without requiring anyone to read the implementation.
 
-These benefits are not free. Inside a component, modules are how you organize code and build libraries. That is what modules are for, and the component is the boundary around them. When you want to ship something reusable, the component is the package, and its modules are the internal structure. The boundary is less flexible than ordinary code inside a program. It has to be described in a way that both sides understand, and some language features do not cross it cleanly. The usual way to write that description is with an **IDL**.
+These benefits don't come for free. Within a component, modules are used to organize code and build libraries. That's their purpose, while the component itself provides the boundary around them. When you want to ship something reusable, the component is the package and its modules make up its internal structure.
+
+This boundary is less flexible than ordinary code within a program. Both sides need to agree on how they communicate, and not all language features translate cleanly across it. Typically, this interface is described using an IDL.
 
 ## What is an IDL?
 
@@ -105,8 +107,8 @@ The boundary can describe:
 The boundary does not try to describe everything. Some features stay inside the component:
 
 - **Parametric polymorphism** is useful within a component, but it cannot cross the component boundary. Types must be fully concrete at the boundary, meaning polymorphic functions need to be instantiated with concrete types before they can be exposed. The exception is ADT-style polymorphism through tagged unions, where a value can represent one of several variants and the receiving side can match against them. This keeps component interfaces relatively simple and makes them much easier for other languages to consume.
-- **Refinements** are promises about values, such as "this index is in bounds." Inside a component, the compiler can use them to prove safety. At the boundary, they become part of the contract where either the caller proves the condition, or the component checks it when the call arrives. Other languages need to respect the contract without understanding Bracket's refinement system.
-- **First-class functions and closures** are values in Bracket, but they do not have a portable meaning across a component boundary. A closure may capture state that the other side cannot see. The boundary uses named functions instead.
+- **Refinements** are promises about values, such as "this index is in bounds." Inside a component, the compiler can use them to prove safety and restrict what values are valid. At the component boundary, however, refinements must be broad enough to accommodate the same range of values as the underlying types. This means refinements cannot be relied upon as part of the interface contract in the same way they can within a component. The receiving side only needs to understand the underlying type, not Bracket's refinement system.
+- **First-class functions and closures** are values in Bracket and can cross component boundaries as resources. Rather than exposing their underlying implementation or captured state, they are passed through an interface that allows the receiving side to use them without needing to understand how they are implemented. This allows components to exchange functions and closures while keeping their internal state and implementation details encapsulated.
 - **References and shared mutation** do not cross directly. Components do not share memory. Plain data is copied, and state that needs identity is represented by an abstract type and accessed through operations. You can emulate a lot of this with resources (much like classes) where the resource owns the state, and the other side interacts through its operations. This keeps the boundary safe and keeps each side's representation private.
 - **The numeric hierarchy** is richer than a boundary needs. A boundary type has to be a concrete numeric type, such as a 32-bit integer or a 64-bit float. Inside the component, you can still write code that works with the more general numeric types, but the boundary just has to pick a concrete representation.
 

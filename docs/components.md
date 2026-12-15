@@ -86,7 +86,7 @@ That does not mean they cannot cross at all. A closure, for example, can be repr
 
 ## How Bracket matches the idea
 
-Bracket can automatically generate the IDL for talking to itself. Its type system already has the raw material in the form of records, tuples, ADTs, options, results, type aliases, abstract types, and functions, and the `expose` surface of a component is already a description of its interface.
+Part of the power of Bracket is that its type system is built from a relatively small set of primitives and is heavily modeled around the WIT IDL. This means Bracket already has most of what it needs to generate and lower this IDL automatically. Its type system provides the necessary building blocks in the form of records, tuples, ADTs, options, results, type aliases, abstract types, and functions, while a component's `expose` surface already describes its interface. This makes it relatively straightforward for Bracket to generate the IDL needed to communicate with other components, allowing components to be both consumed and produced from Bracket with very little friction.
 
 But, we still need the IDL, because there is no guarantee that the consumer is Bracket. A component might be consumed by C, Rust, or a host runtime. We enforce the same restrictions for orthogonality (the boundary should look the same regardless of who is on the other side). Anything different would just be an optimization.
 

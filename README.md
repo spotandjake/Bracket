@@ -2,6 +2,8 @@
 
 Documentation: https://spotandjake.github.io/Bracket/
 
+> NOTE: This repository contains the original language design and specification for Bracket, developed as a project for Trent University's COIS-4100 Comparative Programming course. While informed by concepts and ideas from existing programming languages, Bracket's language design is our own. No official implementation currently exists.
+
 **The simple language that just works.**
 
 Bracket is a multi-paradigm, high-level compiled programming language designed to make expressive, safe programming approachable without sacrificing power.

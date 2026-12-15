@@ -2,7 +2,7 @@
 
 Authors:
 * Jake Follest - 0797420
-* Liam Clinton - <TODO>
+* Liam Clinton - 0809316
 * Paul Olteanu - <TODO>
 
 - [Bracket](#bracket)

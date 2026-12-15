@@ -38,9 +38,22 @@ Bracket provides traditional `while` and `for` loops, along with `continue` and 
 
 ## Control Flow
 
-For two-way control flow, we have `if`-expressions. For multi-way control, we use `match`-expressions.
+Bracket's `if` expression is similar to standard C-style control flow. It can be written in the form of `if (<condition>) <expression>` or `if (<condition>) <expression> else <expression>`. Since `if` is an expression, it will return a value. `if` always returns void in the simple single sided case, and will implicitly return the expression associated with the `else` case otherwise.
 
-This section here is to show that expressions can control the flow of a program, though the specifics around these two ideas are reserved for the [Control Flow section](<TODO>).
+Bracket doesn't have traditional `switch` statements. Instead, it provides the `match` expression, which serves a similar purpose while offering considerably more flexibility. Before reading this section, you may want to familiarize yourself with [patterns](<TODO>), as they are fundamental to understanding matching.
+
+A `match` expression begins with the `match` keyword and evaluates a value against a series of patterns. The first matching pattern determines which arm is evaluated. For example, to check whether a list is empty:
+
+```
+match (lst) {
+  [] => print("isEmpty"),
+  [head, ...lst] => print("Contains: " ++ toString(head))
+}
+```
+
+Unlike traditional `switch` statements, patterns allow us to match against the structure of a value, rather than just its individual properties. When structural matching isn't enough, you can append `where <condition>` to a pattern to introduce an additional boolean check.
+
+Match expressions never implicitly fall through, and are exhaustive, meaning the compiler checks that all possible cases are handled. This is particularly useful when working with algebraic data types, as adding a new variant can reveal matches that need updating. Since `match` is also an expression, every arm must produce a compatible type, with the selected arm's value becoming the result of the entire `match`. If you don't need to inspect a value, the `_` pattern can be used as a catch-all.
 
 ## Functions
 

@@ -69,7 +69,7 @@ This is not be the most intuitive concept, and so more information on partial ap
 
 ## Operators
 
-Bracket uses standard C-style math functions, though the precise semantics of our `Number` type needs to be considered around their implementation. Considering the length of the surrounding report and the banality these implementations, we leave this as a thought-experiment for the reader.
+Bracket uses standard C-style math functions, though the precise semantics of our `Number` type needs to be considered around their implementation. Considering the length of the surrounding report and the banality of these implementations, we are omitting the exact semantics from our document.
 
 We also borrow from C-style languages for comparison operators around booleans: `!=`, `<`, `>`, `<=`, `>=`, and `==`.
 

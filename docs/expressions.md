@@ -61,7 +61,11 @@ Match expressions never implicitly fall through, and are exhaustive, meaning the
 
 At a surface level, `return` in Bracket should be familiar to anyone coming from a C-style language, taking the form `return <expression>`. However, Bracket uses implicit returns by default, meaning the last expression in a function is automatically returned. Once you introduce an explicit return, Bracket requires every possible program path to end with one, ensuring that return behavior is always intentional and consistent.
 
-### Application
+### Partial Application
+
+While strange to hear, there are times when we want to evaluate some of an expression, but then wait to finish evaluating it later. Bracket supports this partial application via the `partial` keyword.
+
+This is not be the most intuitive concept, and so more information on partial application can be found in the [Partial section](./functions.md#partial-application).
 
 ## Operators
 

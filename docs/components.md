@@ -52,7 +52,7 @@ At a high level, the model is simple:
 
 1. You write a component and decide what it exposes.
 2. The compiler turns that exposed surface into a contract other components can fulfill or consume.
-3. Another component can be written against that description.
+3. Another component can be written against that contract.
 4. When the program is assembled, the two interfaces are connected. Values that cross the boundary are translated into a form both sides understand.
 
 Components are useful for three reasons: a component can be written once and used from several languages, it can be replaced without rebuilding the rest of the program, and its interface makes dependencies visible without requiring anyone to read the implementation.

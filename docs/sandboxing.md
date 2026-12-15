@@ -1,52 +1,48 @@
 ---
 layout: default
-title: Sandboxing
+title: Sandboxing & Execution Model
 permalink: /sandboxing/
 draft: false
 ---
 
-# Sandboxing
+# Sandboxing & Execution Model
 
-Bracket takes a fairly unique approach to sandboxing. To explain what I mean by that, let's first establish where sandboxing fits into a programming language.
+Bracket takes a different approach to sandboxing than most programming languages. Rather than defining a concrete execution environment and relying on external mechanisms to restrict what programs can do, Bracket is designed around an abstract execution model that places fundamental constraints on what programs can express.
 
-If you're working in C or assembly, there's very little built-in sandboxing. These languages give developers fairly direct access to memory and system-level functionality, leaving most of the responsibility for isolation to external tools and the runtime environment. In JavaScript, on the other hand, sandboxing is largely established through the environment and the permissions it provides.
+This approach is heavily inspired by WebAssembly, particularly its type system, function model, and garbage-collected reference types. However, Bracket isn't tied to WebAssembly as an execution platform. Instead, we adopt similar abstractions while leaving their implementation entirely to the compiler and runtime.
 
-Bracket takes a different approach heavily inspired by WebAssembly. There are three major aspects of the language's design that make it particularly well suited for sandboxing.
+Rather than specifying how programs must be represented or executed, Bracket defines the semantics of operations and the guarantees implementations must preserve. This gives compilers considerable freedom while allowing the language to maintain strong safety properties.
+
+There are three major aspects of this design that make Bracket particularly well suited for sandboxing.
 
 ### Capability-Based Access
 
-The first is the environment we provide. By default, Bracket exposes no system-level constructs or calls to the user. I/O does not exist as an intrinsic capability of the language. Instead, we provide two ways of describing interfaces: components and host functions.
+By default, Bracket exposes no system-level constructs or calls to the user. I/O does not exist as an intrinsic capability of the language. Instead, we provide two ways of describing interfaces: components and host functions.
 
 If you want to learn more about components, see the [Components section](<TODO>).
 
-In a traditional language, accessing something like a system call might involve including a header, linking against a library, and calling a relatively generic function. In Bracket, we take a different approach. Instead of allowing programs to access system functionality directly, we expect the host environment to provide exactly the capabilities a program needs.
+Rather than allowing programs to access system functionality directly, we expect the host environment to provide exactly the capabilities a program needs. For example, if a program needs to read a file, the host must provide a function that allows it to do so. Without that capability, the program simply has no way to perform the operation.
 
-For example, if a program needs to read a file, the host should provide it with a function that allows it to do so. If the host doesn't provide that capability, the program simply has no way to perform that operation.
-
-This is a capability model built directly into the language's design, where access to functionality is explicitly provided rather than implicitly available.
+This is a capability model built directly into the language, where access to functionality is explicitly provided rather than implicitly available.
 
 ### Data Abstraction
 
-The second aspect is data abstraction. In many languages, issues like buffer overflows and memory corruption are possible because developers have direct access to pointers and the underlying representation of data. This makes it difficult for a compiler to track and control every memory access.
+Bracket doesn't expose raw memory addresses, pointers, or concrete object layouts. Instead, developers work with abstract objects through defined interfaces, leaving their representation entirely to the compiler and runtime.
 
-Bracket takes a different approach. Data access goes through high-level interfaces that the compiler can reason about and control. Developers don't need to know how their data is laid out in memory or where it resides at runtime.
+Importantly, objects aren't guaranteed to correspond to any particular memory allocation, or even to exist in memory at all. Implementations might use WebAssembly GC, specialized allocation strategies, or eliminate allocations entirely through optimization.
 
-By keeping the underlying representation abstracted away, we can prevent entire classes of memory-safety issues, including buffer overflows and many forms of heap and stack corruption.
+By keeping memory representation outside the language, Bracket can prevent entire classes of memory-safety vulnerabilities, including buffer overflows and many forms of heap and stack corruption.
 
 ### Code and Data Separation
 
-The third aspect is the separation between code and data.
+All functions in Bracket are known at compile time. The language doesn't provide mechanisms for dynamically generating arbitrary executable code or manipulating executable memory.
 
-All functions in Bracket are known at compile time. This means the compiler knows exactly what code a program contains and can determine how that code is laid out at runtime.
-
-Because of this, code can be placed in a separate region from program data, preventing data from being treated as executable code. Bracket also doesn't provide mechanisms for dynamically generating and executing arbitrary code.
-
-This helps eliminate an entire class of security vulnerabilities associated with executing data as code.
+Functions are part of the program's abstract structure rather than arbitrary regions of memory that programs can modify. An implementation might use a separate, unwriteable code section or rely on the guarantees of its execution platform. The important part is that programs cannot treat arbitrary data as executable instructions.
 
 ### Security Boundaries
 
 Of course, none of these properties should be treated as a perfect security boundary on their own. The runtime and host environment are still responsible for enforcing isolation, and vulnerabilities in those systems can undermine the guarantees the language provides.
 
-That said, a major part of Bracket's design is built around capabilities, explicit access, and controlled data representation. Rather than relying entirely on external sandboxing tools, we try to make secure execution a natural consequence of how programs are written and compiled.
+Bracket's design instead focuses on reducing the number of things that need to be secured in the first place. By restricting external capabilities and keeping memory and code representations outside the language, we make many traditionally dangerous operations impossible to express.
 
-This makes Bracket particularly well suited for running untrusted code. The language itself provides very few avenues for accessing resources or escaping the environment it's given, leaving the runtime as the primary place where those security guarantees need to be enforced.
+The result is a language designed with sandboxing as a fundamental property rather than an additional feature. Bracket is particularly well suited for running untrusted code because programs have limited access to external resources and cannot arbitrarily manipulate memory or executable code.
